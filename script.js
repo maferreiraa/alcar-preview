@@ -37,11 +37,11 @@ if (form && resultado) {
     const area = Number(document.getElementById('area').value);
     const lux = Number(ambienteSelect.value);
     const fator = Number(document.getElementById('tipoIluminacao').value);
-    const lumensMetro = Number(document.getElementById('lumensMetro').value || 1000);
+    const lumensMetro = Number(document.getElementById('lumensMetro').value);
     const ambienteTexto = ambienteSelect.options[ambienteSelect.selectedIndex].text.split('—')[0].trim();
     const tipoTexto = document.getElementById('tipoIluminacao').options[document.getElementById('tipoIluminacao').selectedIndex].text;
 
-    if (!Number.isFinite(area) || area < 1 || !Number.isFinite(lumensMetro) || lumensMetro < 100 || !Number.isFinite(lux) || !Number.isFinite(fator)) {
+    if (!Number.isFinite(area) || area < 1 || !Number.isFinite(lumensMetro) || lumensMetro < 100 || !Number.isFinite(lux) || lux <= 0 || !Number.isFinite(fator) || fator <= 0) {
       resultado.innerHTML = `
         <span class="result-label">Atenção</span>
         <h3>Confira os dados preenchidos.</h3>
@@ -50,11 +50,16 @@ if (form && resultado) {
       return;
     }
 
+    // Simulação matemática ilustrativa, não dimensionamento luminotécnico.
     const lumensBase = area * lux;
     const lumensAjustados = lumensBase * fator;
     const metrosFita = lumensAjustados / lumensMetro;
+    if (![lumensBase, lumensAjustados, metrosFita].every(Number.isFinite)) {
+      resultado.innerHTML = '<span class="result-label">Atenção</span><h3>Valores fora do intervalo permitido.</h3><p>Revise a área e o fluxo luminoso informado.</p>';
+      return;
+    }
 
-    const msg = encodeURIComponent(`Olá, João! Fiz uma estimativa na calculadora de lumens da Alçar.\n\nAmbiente: ${ambienteTexto}\nÁrea: ${area}m²\nTipo de iluminação: ${tipoTexto}\nLumens estimados: ${Math.round(lumensAjustados)} lm\nFita LED aproximada: ${metrosFita.toFixed(1)} m\n\nGostaria de avaliar esse projeto com você.`);
+    const msg = encodeURIComponent(`Olá, João! Fiz uma estimativa na calculadora de lumens da Alçar.\n\nAmbiente: ${ambienteTexto}\nÁrea: ${area}m²\nTipo de iluminação: ${tipoTexto}\nFluxo luminoso estimado (simulação): ${Math.round(lumensAjustados)} lm\nEquivalência matemática de fita LED: ${metrosFita.toFixed(1)} m\n\nSei que esta estimativa não substitui projeto luminotécnico. Gostaria de avaliar esse projeto com você.`);
 
     resultado.innerHTML = `
       <span class="result-label">Resultado estimado</span>
@@ -62,15 +67,15 @@ if (form && resultado) {
       <p>Para uma área de <strong>${area}m²</strong>, considerando <strong>${lux} lux</strong> como referência e o tipo <strong>${tipoTexto}</strong>:</p>
       <div class="result-numbers">
         <div class="result-box">
-          <span>Lumens necessários</span>
+          <span>Fluxo luminoso estimado</span>
           <strong>${Math.round(lumensAjustados).toLocaleString('pt-BR')} lm</strong>
         </div>
         <div class="result-box">
-          <span>Fita LED aproximada</span>
+          <span>Equivalência teórica em fita LED</span>
           <strong>${metrosFita.toFixed(1).replace('.', ',')} m</strong>
         </div>
       </div>
-      <p>Essa é uma estimativa inicial. Para garantir conforto visual, segurança e compatibilização com o projeto elétrico/luminotécnico, o ideal é avaliar o ambiente completo.</p>
+      <p>Esta é apenas uma simulação matemática. A metragem equivalente de fita LED não indica quantos metros instalar. Um profissional deverá avaliar a distribuição da luz, as perdas, a aplicação e os requisitos de segurança.</p>
       <a class="btn btn-primary glow full" style="margin-top:18px" href="https://wa.me/5534987210841?text=${msg}" target="_blank" rel="noopener">Enviar meu projeto para análise no WhatsApp</a>
     `;
   });

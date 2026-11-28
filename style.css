@@ -365,3 +365,57 @@ p{line-height:1.75}
   .hero-copy p{font-size:13px}
   .hero-actions{margin-left:-18px;margin-right:-18px}
 }
+
+/* Hero mobile minimalista v4 — texto curto dentro da foto e CTAs abaixo */
+.hero-title-mobile,.hero-description-mobile{display:none}
+@media(max-width:640px){
+  .hero-title-desktop,.hero-description-desktop{display:none}
+  .hero-title-mobile,.hero-description-mobile{display:inline}
+  .hero-image-card{aspect-ratio:4/5;max-height:none}
+  .hero-copy{
+    margin-top:-172px;
+    padding:0 22px;
+    position:relative;
+    z-index:2;
+    pointer-events:none;
+  }
+  .hero-copy .eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:9px}
+  .hero-copy h1{
+    font-size:clamp(27px,7.1vw,36px);
+    line-height:1.13;
+    max-width:18ch;
+    margin:0;
+  }
+  .hero-copy p{
+    font-size:clamp(13px,3.55vw,16px);
+    line-height:1.45;
+    margin:10px 0 0;
+    max-width:31ch;
+  }
+  .hero-actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:54px -22px 0;
+    padding:0;
+    pointer-events:auto;
+  }
+  .hero-actions .hero-quote-cta{
+    order:-1;
+    background:#3477b6;
+    color:#fff;
+    border:1px solid #3477b6;
+  }
+  .hero-actions .hero-calculator-cta{
+    order:1;
+    background:transparent;
+    color:#f3f5f7;
+    border:1px solid rgba(195,210,222,.3);
+  }
+  .hero-actions .btn{min-height:50px}
+}
+@media(max-width:380px){
+  .hero-copy{margin-top:-175px;padding-left:18px;padding-right:18px}
+  .hero-copy h1{font-size:26px}
+  .hero-actions{margin-left:-18px;margin-right:-18px;margin-top:54px}
+}

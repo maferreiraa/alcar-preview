@@ -70,7 +70,8 @@ function testarEmailFicticio() {
   }
   MailApp.sendEmail({
     to: destinatario,
-    subject: '[TESTE MFX] 🚨 LEAD NOVO!',
+    subject: 'MFX | Notificacao de novo contato (teste)',
+    name: 'MFX - Alertas de Leads',
     body: montarCorpoEmail_('Lead de teste', '(00) 90000-0000', 'teste@example.com')
   });
   Logger.log('E-mail de teste solicitado ao MailApp. Verifique sua caixa de entrada e spam.');
@@ -78,9 +79,9 @@ function testarEmailFicticio() {
 
 function montarCorpoEmail_(nome, whatsapp, email) {
   return [
-    '🚨 LEAD NOVO!',
+    'Novo contato recebido - Alçar Serviços Elétricos',
     '',
-    'Um novo contato foi registrado no formulário da Alçar Serviços Elétricos.',
+    'Esta é uma notificação automática sobre o cadastro de um novo contato.',
     '',
     'Nome: ' + limpar_(nome),
     'WhatsApp: ' + limpar_(whatsapp),
@@ -127,7 +128,8 @@ function processarEmailsTeste() {
         }
         MailApp.sendEmail({
           to: destinatario,
-          subject: '[TESTE MFX] 🚨 LEAD NOVO! — ' + limpar_(nome),
+          subject: 'MFX | Novo contato recebido (teste) - ' + limpar_(nome),
+          name: 'MFX - Alertas de Leads',
           body: montarCorpoEmail_(nome, whatsapp, email)
         });
         sh.getRange(linha, COL.statusEmail).setValue('ENVIADO');

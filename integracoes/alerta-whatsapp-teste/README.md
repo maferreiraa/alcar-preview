@@ -1,49 +1,55 @@
-# Alçar 2.0 — alerta WhatsApp (ambiente de teste)
+# Alçar 2.0 — Alertas de WhatsApp + e-mail (ambiente de testes)
 
-Este protótipo é **isolado**: trabalha numa aba `LeadsTeste` de uma **planilha de testes**, com **dados fictícios**. Não está instalado nem enviando mensagens. Não altera o site da Alçar, nem usa o número do João.
+Protótipo **isolado do site do João** e da planilha de leads reais. Os testes usam a aba `LeadsTeste` com **informações fictícias**. Nenhum envio é ativado automaticamente ao colar o código.
 
-## O que faz
+## Funcionamento pretendido
 
-1. Um lead fictício é adicionado à aba `LeadsTeste`.
-2. Um gatilho agendado verifica a aba aproximadamente a cada minuto.
-3. Se uma linha ainda não foi processada, o Apps Script tenta enviar **um template aprovado** via WhatsApp Cloud API da Meta para **um único número de teste autorizado**.
-4. O retorno fica na coluna `Retorno`. Status `ENVIADO` significa aceito pela API, **não comprova entrega no aparelho**; `ERRO` exige análise manual e evita reenvios automáticos.
+1. Um novo registro surge na planilha `LeadsTeste`.
+2. Um único gatilho (a ser habilitado **apenas após a aprovação do modelo da Meta**) executa `processarNotificacoesTeste()`.
+3. O sistema faz **dois envios independentes**: WhatsApp (status nas colunas E/F) e e-mail (status nas colunas G/H).
+4. Se um canal falhar, o outro não é prejudicado. `ENVIADO` no WhatsApp indica aceite da API; no e-mail, indica chamada aceita pelo Apps Script. Nenhum confirma leitura/entrega final.
+5. Por segurança, status `ENVIADO`, `EM_ENVIO` e `ERRO` não são reenviados automaticamente. Para corrigir falhas, investigue primeiro os logs e o destino.
 
-## Pré-requisitos
+## Configurar o código atualizado no Google Apps Script
 
-- Uma conta/app em [Meta for Developers](https://developers.facebook.com/apps/) com a API oficial de WhatsApp habilitada e número *remetente de teste* da Meta.
-- Seu segundo telefone com WhatsApp ativo, **adicionado e verificado** na lista de destinatários autorizados do app.
-- Uma planilha nova exclusiva de testes, com Apps Script vinculado.
-- Para alertas parametrizados, um template de mensagem aprovado na conta do remetente com **três parâmetros de corpo na ordem**: nome, WhatsApp e e-mail. Sugestão de corpo:
-  
-  ```
-  🚨 LEAD NOVO!
-  Nome: {{1}}
-  WhatsApp: {{2}}
-  E-mail: {{3}}
-  ```
+**IMPORTANTE:** alterar o arquivo no GitHub **não atualiza** o editor do Apps Script que já recebeu a versão anterior. Copie o conteúdo INTEGRAL de `Code.gs`, substitua o conteúdo do arquivo `Código.gs` no editor e salve.
 
-  A categoria e a aprovação dependem da Meta. Antes desse template, teste somente a conectividade pelo template `hello_world`.
+No Apps Script, abra **Configurações do projeto > Propriedades do script** e adicione:
 
-## Configurar sem expor tokens no GitHub
+| Propriedade | Valor |
+| --- | --- |
+| `EMAIL_ALERT_RECIPIENT` | Um **único endereço de e-mail seu**, usado para receber o teste (não o e-mail do João) |
 
-1. Crie uma planilha nova (ex.: **Alçar — leads fictícios**), abra **Extensões > Apps Script**, cole o conteúdo de `Code.gs`.
-2. Em **Configurações do projeto > Propriedades do script**, registre:
-   - `META_ACCESS_TOKEN`: token gerado para testes na Meta (temporário pode expirar).
-   - `META_PHONE_NUMBER_ID`: ID do remetente de teste na Meta.
-   - `META_RECIPIENT`: seu segundo número, incluindo **55 + DDD + número**, somente dígitos. **Não é o número do João.**
-   - `META_GRAPH_VERSION`: versão Graph API disponível no painel (por exemplo `vXX.0`, substituindo XX).
-   - `META_TEMPLATE_NAME`: nome exato do template de alerta que foi aprovado.
-   - `META_TEMPLATE_LANGUAGE`: código de idioma do template, geralmente `pt_BR`.
-3. Execute `testarConexaoWhatsApp()`. O `hello_world` só comprova o envio básico. Confira a chegada no segundo número.
-4. Com o template parametrizado aprovado, execute `prepararPlanilhaTeste()` e depois `inserirLeadFicticio()`.
-5. Aguarde o gatilho ou execute `processarLeadsTeste()` manualmente e examine o status na planilha.
-6. Quando terminar, elimine o gatilho em **Acionadores**, e retire o token de teste se não for mais necessário.
+Mantenha as propriedades Meta que você já cadastrou:
 
-## Limites importantes
+- `META_ACCESS_TOKEN`: novo token de teste (não expor).
+- `META_PHONE_NUMBER_ID`: ID do remetente de testes da Meta.
+- `META_RECIPIENT`: seu segundo número de WhatsApp com DDI e DDD, somente dígitos.
+- `META_GRAPH_VERSION`: versão da API exibida no painel.
+- `META_TEMPLATE_NAME`: `alerta_novo_lead` (somente após aprovação).
+- `META_TEMPLATE_LANGUAGE`: `pt_BR`.
 
-- Não enviar dados pessoais reais nesta demonstração.
-- Nunca colar tokens, códigos de verificação ou chaves de API nesta conversa ou no repositório.
-- O código **não conecta** o formulário público do site à planilha. Essa integração exige decisão e consentimento específicos na implantação definitiva.
-- Um template de `hello_world` não contém nome/WhatsApp/e-mail do lead. Para a mensagem desejada é necessário template de alerta aprovado.
-- Para produção: revisar finalidade, acesso aos dados e política de privacidade; usar credenciais de produção, mensagens autorizadas, controles contra duplicidade, logs, confirmação de entrega e tratamento de falhas.
+**Não publique tokens, números ou e-mails pessoais no GitHub ou em prints.**
+
+## Testar enquanto o template WhatsApp está em análise
+
+1. Execute `prepararPlanilhaTeste()`. Esta versão **só prepara os cabeçalhos**; não cria gatilho.
+2. Confira as oito colunas: `Data | Nome | WhatsApp | Email | Status | Retorno | StatusEmail | RetornoEmail`. G/H são novas e preservam as colunas originais.
+3. Execute `testarEmailFicticio()`: envia **uma mensagem de teste** ao endereço configurado em `EMAIL_ALERT_RECIPIENT`, sem ler nenhuma linha da planilha. Autorize a permissão de envio se o Google pedir.
+4. Confira sua caixa de entrada e spam.
+5. **Opcional:** para testar o processamento da linha fictícia já inserida, execute `processarEmailsTeste()`. A função envia mais **um e-mail por linha pendente** e preenche G/H; verifique antes quantas linhas fictícias estão pendentes.
+6. **Não execute** `processarLeadsTeste()`, `processarNotificacoesTeste()` ou `ativarNotificacoesTeste()` até a Meta aprovar `alerta_novo_lead`.
+
+## Após aprovação do template
+
+1. Teste manualmente `processarLeadsTeste()` com apenas uma linha fictícia pendente (E/F em branco).
+2. Após os dois canais passarem, se desejar automação periódica, execute `ativarNotificacoesTeste()` — cria apenas um gatilho a cada minuto.
+3. Finalize o experimento com `desativarNotificacoesTeste()` (ou remova o acionador no painel **Acionadores**).
+4. O site em produção ainda precisa de integração de captura de leads real; esta amostra não faz a conexão e **não deve ser apontada para formulários públicos**.
+
+## Cuidados
+
+- E-mail é enviado pela conta Google que autoriza o script. Confirme com o cliente qual remetente e destinatário usar numa implantação contratada.
+- Apps Script impõe **cotas diárias de envio** e exige permissão para o serviço `MailApp`: https://developers.google.com/apps-script/reference/mail/mail-app
+- Modelo do WhatsApp necessita aprovação. Alguns testes e mensagens podem estar sujeitos a políticas de cobrança.
+- Use dados fictícios na prévia. Numa entrega comercial: limitar o acesso à planilha, esclarecer tratamento de dados pessoais, confirmar que o e-mail destinatário é autorizado e validar consentimento/avisos conforme o contexto.

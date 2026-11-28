@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a1018">
+  <title>Alçar 2.0 | Case conceitual de landing page — MFX Creativee</title>
+  <meta name="description" content="Case conceitual MFX Creativee: landing page premium, responsiva, com simulador ilustrativo e protótipo de alertas de lead.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090e14;--surface:#131c25;--surface2:#1b2632;--line:#2b3a48;--ink:#f6f8fa;--muted:#b4c0cd;--accent:#8dbfe8;--blue:#397db8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.72 Inter,system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+    .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+    .topbar{position:sticky;z-index:10;top:0;background:rgba(9,14,20,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:1.22rem}
+    .brand span{color:var(--accent)}
+    .toplink{font-size:.83rem;font-weight:700;color:var(--accent)}
+    .tag{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+    .hero{padding:clamp(64px,8vw,116px) 0 70px;overflow:hidden;background:radial-gradient(ellipse at 80% 12%,rgba(62,116,161,.19),transparent 55%)}
+    .hero-layout{display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:clamp(30px,5vw,75px)}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{line-height:1.14;letter-spacing:-.045em}
+    h1{font-size:clamp(2.65rem,5.5vw,5rem);margin:16px 0 24px}
+    h1 span{color:var(--accent)}
+    .hero p{max-width:52ch;color:var(--muted);font-size:1.13rem}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:.92rem;border:1px solid var(--line);transition:background .2s ease}
+    .btn-main{background:var(--blue);border-color:var(--blue);color:#fff}
+    .btn-main:hover{background:#4c91cb}
+    .btn-secondary:hover{background:var(--surface2)}
+    figure{margin:0}
+    .hero-frame{border:1px solid #354655;overflow:hidden;border-radius:18px;box-shadow:0 36px 95px rgba(0,0,0,.42);background:#161e26}
+    .hero-frame img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+    figcaption{color:var(--muted);font-size:.8rem;margin-top:11px}
+    .section{padding:76px 0;border-top:1px solid var(--line)}
+    .section h2{font-size:clamp(1.85rem,3.8vw,3.2rem);max-width:820px;margin:15px 0 20px}
+    .section-intro{color:var(--muted);max-width:72ch}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+    .fact,.card{border:1px solid var(--line);background:var(--surface);padding:28px;border-radius:14px}
+    .fact strong{display:block;color:var(--accent);font-size:1.2rem;margin-bottom:6px}
+    .fact span{display:block;color:var(--muted);font-size:.87rem}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:32px}
+    .card .num{font-size:.78rem;color:var(--accent);font-weight:800;letter-spacing:.1em}
+    .card h3{font-size:1.25rem;margin:14px 0 12px}
+    .card p{color:var(--muted);margin:0}
+    .matrix{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+    .matrix-item{border-bottom:1px solid var(--line);padding:16px 0}
+    .matrix-item strong{display:block;font-size:.98rem}
+    .matrix-item span{color:var(--muted);font-size:.9rem}
+    .note{margin-top:25px;padding:20px 24px;border-left:3px solid var(--accent);background:rgba(90,139,184,.1);color:#d8e5f0;border-radius:0 10px 10px 0}
+    .tech{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+    .tech span{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:9px 12px;font-size:.82rem;font-weight:700}
+    footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
+    footer .container{display:flex;justify-content:space-between;gap:25px}
+    @media(max-width:800px){.hero-layout{grid-template-columns:1fr}.hero-frame{max-width:680px}.facts{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){
+      .container{width:calc(100% - 32px)}.topbar .container{min-height:66px}
+      .toplink{font-size:.75rem}.hero{padding:46px 0 56px}h1{font-size:clamp(2.35rem,10.2vw,3.2rem)}
+      .hero p{font-size:1rem}.hero-frame img{aspect-ratio:4/3;object-position:right center}
+      .section{padding:54px 0}.facts,.cards,.matrix{grid-template-columns:1fr}
+      .fact,.card{padding:22px}footer .container{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="#inicio" aria-label="MFX Creativee, início">MFX<span> Creativee.</span></a>
+      <a class="toplink" href="https://maferreiraa.github.io/alcar-preview/" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div>
+          <div class="tag">Portfólio white-label · Case conceitual 01</div>
+          <h1>Design premium.<br><span>Execução técnica.</span></h1>
+          <p>Uma landing page responsiva para apresentar serviços elétricos de alto padrão, apoiar a avaliação inicial de projetos e demonstrar possibilidades de captação de oportunidades.</p>
+          <div class="buttons">
+            <a class="btn btn-main" href="https://maferreiraa.github.io/alcar-preview/" target="_blank" rel="noopener">Explorar a página</a>
+            <a class="btn btn-secondary" href="#escopo">Conhecer o escopo</a>
+          </div>
+        </div>
+        <figure>
+          <div class="hero-frame">
+            <img src="https://maferreiraa.github.io/alcarservicoseletricos/assets/hero-alcar.webp" alt="Imagem da landing page Alçar, com ambiente residencial e iluminação de alto padrão" width="1200" height="800">
+          </div>
+          <figcaption>Alçar 2.0 — prévia navegável e demonstrativa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="desafio">
+      <div class="container">
+        <div class="tag">01 · Contexto e proposta</div>
+        <h2>Como comunicar um serviço técnico com a sofisticação do projeto arquitetônico?</h2>
+        <p class="section-intro">O exercício de design partiu da ideia de uma empresa de instalações elétricas que atende projetos residenciais de alto padrão em Uberlândia/MG. A proposta foi criar uma experiência mais clara e refinada, com conteúdo direcionado a arquitetos, engenheiros e clientes de obras.</p>
+        <div class="facts">
+          <div class="fact"><strong>Posicionamento</strong><span>Serviços elétricos de alto padrão</span></div>
+          <div class="fact"><strong>Experiência</strong><span>Desktop amplo e hero adaptado para celular</span></div>
+          <div class="fact"><strong>Abordagem</strong><span>Landing page + ferramenta interativa</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="escopo">
+      <div class="container">
+        <div class="tag">02 · O que foi desenvolvido</div>
+        <h2>Mais do que uma página estática.</h2>
+        <div class="cards">
+          <article class="card"><span class="num">01 / VISUAL</span><h3>Direção premium escura</h3><p>Paleta em preto, grafite e azul discreto, tipografia de fácil leitura, margens fluidas e refinamento para diferentes tamanhos de tela.</p></article>
+          <article class="card"><span class="num">02 / INTERAÇÃO</span><h3>Calculadora ilustrativa</h3><p>Simulação matemática de fluxo luminoso em JavaScript com campos validados e avisos sobre os limites técnicos da estimativa.</p></article>
+          <article class="card"><span class="num">03 / CONTEÚDO</span><h3>Jornada e material de apoio</h3><p>Serviços, benefícios, apresentação do profissional, perguntas frequentes e acesso a checklist técnico em PDF.</p></article>
+          <article class="card"><span class="num">04 / INTEGRAÇÃO</span><h3>Protótipo de alertas de lead</h3><p>Experimentos isolados com Google Sheets, Apps Script, e-mail com botão de WhatsApp e mensagem básica pela API da Meta.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="validacao">
+      <div class="container">
+        <div class="tag">03 · Evidências e limites</div>
+        <h2>O que já funciona — e o que ainda precisa ser homologado.</h2>
+        <div class="matrix">
+          <div class="matrix-item"><strong>Interface navegável</strong><span>Prévia disponível para avaliação visual e funcional</span></div>
+          <div class="matrix-item"><strong>Calculadora</strong><span>Cenários matemáticos simulados passaram; valores técnicos não validados para projeto executivo</span></div>
+          <div class="matrix-item"><strong>E-mail com contato clicável</strong><span>Envio recebido e botão de WhatsApp testado com dados fictícios</span></div>
+          <div class="matrix-item"><strong>Planilha de testes</strong><span>Número clicável e ausência de reenvio duplicado confirmados</span></div>
+          <div class="matrix-item"><strong>WhatsApp básico</strong><span>Mensagem de teste recebida no segundo número autorizado</span></div>
+          <div class="matrix-item"><strong>Fluxo ponta a ponta</strong><span>Pendente: aprovação do modelo, integração de formulário e homologação conjunta</span></div>
+        </div>
+        <div class="note"><strong>Transparência de portfólio:</strong> este é um projeto conceitual, não uma entrega contratada pela Alçar. Não há métricas reais de tráfego, leads ou conversão a apresentar. Na prévia, os contatos comerciais da empresa permanecem desativados.</div>
+      </div>
+    </section>
+
+    <section class="section" id="tecnologia">
+      <div class="container">
+        <div class="tag">04 · Stack e entregáveis</div>
+        <h2>Implementação leve e documentada.</h2>
+        <p class="section-intro">O projeto demonstra competências aplicáveis ao atendimento white-label de agências: desenvolvimento front-end, componentes interativos, integrações e organização técnica de entregas.</p>
+        <div class="tech">
+          <span>HTML5</span><span>CSS3 responsivo</span><span>JavaScript</span><span>GitHub Pages</span><span>Google Sheets (teste)</span><span>Apps Script (teste)</span><span>WhatsApp Cloud API (teste)</span>
+        </div>
+        <div class="buttons"><a class="btn btn-main" href="https://maferreiraa.github.io/alcar-preview/" target="_blank" rel="noopener">Visualizar Alçar 2.0</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <span><strong>MFX Creativee</strong> · Desenvolvimento de landing pages e soluções web white-label</span>
+      <span>Case demonstrativo · Sem vínculo contratual afirmado</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -244,3 +244,17 @@ p{line-height:1.75}
 
 /* Faixa de identificação exclusiva da prévia */
 .preview-banner{position:relative;z-index:1000;padding:9px 15px;background:#233b50;color:#f5f8ff;text-align:center;font-size:12px;font-weight:700;letter-spacing:.05em;line-height:1.5}
+
+/* Ajustes de avaliação — marca com mais presença */
+.brand img{width:clamp(215px,20vw,260px);max-height:90px;height:auto}
+.header-inner{min-height:96px}
+.site-footer .footer-inner img{width:clamp(230px,25vw,300px);height:auto}
+@media(max-width:900px){
+  .brand img{width:205px;max-height:82px}
+  .header-inner{min-height:86px}
+}
+@media(max-width:560px){
+  .brand img{width:195px;max-height:78px}
+  .header-inner{min-height:82px}
+  .site-footer .footer-inner img{width:210px}
+}

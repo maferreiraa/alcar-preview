@@ -47,6 +47,117 @@ function inserirLeadFicticio() {
     new Date(), 'Lead de teste', '(00) 90000-0000',
     'teste@example.com', '', '', '', ''
   ]);
+  // O telefone fictício 00 não gera link, evitando números reais aleatórios.
+
+}
+
+/** Insere um lead fictício com SEU número de testes já autorizado pela Meta.
+ * Use apenas se quiser clicar no próprio WhatsApp; nunca informa o número no código.
+ * Não envia notificações por si só. */
+function inserirLeadFicticioComMeuNumero() {
+  const sh = obterAbaTeste_();
+  if (!sh) throw new Error('Execute prepararPlanilhaTeste() primeiro.');
+  const telefone = PropertiesService.getScriptProperties()
+    .getProperty('META_RECIPIENT') || '';
+  if (!gerarLinkWhatsApp_(telefone)) {
+    throw new Error('Configure META_RECIPIENT com seu segundo número válido.');
+  }
+  const novaLinha = sh.getLastRow() + 1;
+  sh.getRange(novaLinha, COL.whatsapp).setNumberFormat('@');
+  sh.appendRow([
+    new Date(), 'Lead fictício (meu número)', telefone,
+    'teste@example.com', '', '', '', ''
+  ]);
+  aplicarLinkWhatsApp_(sh, novaLinha, telefone);
+}
+
+/** Converte os telefones já existentes na coluna C em links clicáveis.
+ * Não envia WhatsApp nem e-mail; mantém o texto visível da célula.
+ * Números inválidos permanecem sem link. */
+function atualizarLinksWhatsappTeste() {
+  const sh = obterAbaTeste_();
+  if (!sh || sh.getLastRow() < 2) {
+    Logger.log('Nenhuma linha para atualizar.');
+    return;
+  }
+  const numeros = sh.getRange(2, COL.whatsapp, sh.getLastRow() - 1, 1).getValues();
+  let atualizados = 0, ignorados = 0;
+  numeros.forEach((row, index) => {
+    if (aplicarLinkWhatsApp_(sh, index + 2, row[0])) atualizados++;
+    else ignorados++;
+  });
+  Logger.log('Links adicionados: ' + atualizados +
+    '. Telefones inválidos/ausentes: ' + ignorados + '.');
+}
+
+function gerarLinkWhatsApp_(telefone) {
+  let digitos = String(telefone ?? '').replace(/\D/g, '');
+  // Brasil: aceita DDD+numero (10 ou 11 dígitos), ou 55+DDD+numero (12 ou 13).
+  if (digitos.length === 10 || digitos.length === 11) digitos = '55' + digitos;
+  if (!/^55[1-9]\d\d{8,9}$/.test(digitos) ||
+      (digitos.length !== 12 && digitos.length !== 13)) return null;
+  return 'https://wa.me/' + digitos;
+}
+
+function aplicarLinkWhatsApp_(sh, linha, telefone) {
+  const url = gerarLinkWhatsApp_(telefone);
+  if (!url) return false;
+  const texto = String(telefone);
+  const valor = SpreadsheetApp.newRichTextValue()
+    .setText(texto).setLinkUrl(url).build();
+  sh.getRange(linha, COL.whatsapp).setRichTextValue(valor);
+  return true;
+}
+
+function escaparHtml_(valor) {
+  return String(valor ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function montarHtmlEmail_(nome, whatsapp, email) {
+  const url = gerarLinkWhatsApp_(whatsapp);
+  const link = url
+    ? '<p><a href="' + url +
+      '" style="display:inline-block;background:#236e55;color:#ffffff;' +
+      'padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold">' +
+      'Conversar pelo WhatsApp</a></p>' +
+      '<p style="font-size:12px;color:#6b7280">Se o botão não abrir, use: ' +
+      '<a href="' + url + '">' + url + '</a></p>'
+    : '<p style="color:#7a4500">Número de WhatsApp inválido: confira o cadastro antes de responder.</p>';
+  return '<div style="font-family:Arial,sans-serif;max-width:580px;' +
+    'margin:0 auto;color:#19212a;line-height:1.6">' +
+    '<h2 style="margin:0 0 12px">Novo contato recebido</h2>' +
+    '<p>Um novo contato foi registrado no formulário da Alçar Serviços Elétricos.</p>' +
+    '<p><strong>Nome:</strong> ' + escaparHtml_(nome) + '<br>' +
+    '<strong>WhatsApp:</strong> ' + escaparHtml_(whatsapp) + '<br>' +
+    '<strong>E-mail:</strong> ' + escaparHtml_(email) + '</p>' +
+    link +
+    '<hr style="border:0;border-top:1px solid #ddd;margin:18px 0">' +
+    '<p style="font-size:12px;color:#6b7280">Ambiente de testes MFX: dados fictícios.</p>' +
+    '</div>';
+}
+
+/** Testa o botão do e-mail com o seu próprio segundo número, sem lead real. */
+function testarEmailComLinkWhatsapp() {
+  const destinatario = lerDestinatarioEmail_();
+  const telefone = PropertiesService.getScriptProperties()
+    .getProperty('META_RECIPIENT') || '';
+  if (!gerarLinkWhatsApp_(telefone)) {
+    throw new Error('META_RECIPIENT não é um número brasileiro válido.');
+  }
+  if (MailApp.getRemainingDailyQuota() < 1) {
+    throw new Error('Cota diária de e-mails atingida.');
+  }
+  MailApp.sendEmail({
+    to: destinatario,
+    subject: 'MFX | Teste de link WhatsApp no aviso de lead',
+    name: 'MFX - Alertas de Leads',
+    body: montarCorpoEmail_('Lead fictício (meu número)', telefone, 'teste@example.com'),
+    htmlBody: montarHtmlEmail_('Lead fictício (meu número)', telefone, 'teste@example.com')
+  });
+  Logger.log('E-mail de teste solicitado. Confira sua caixa de entrada.');
 }
 
 /** Testa o WhatsApp com o template padrão da Meta, sem dados de lead. */
@@ -72,7 +183,8 @@ function testarEmailFicticio() {
     to: destinatario,
     subject: 'MFX | Notificacao de novo contato (teste)',
     name: 'MFX - Alertas de Leads',
-    body: montarCorpoEmail_('Lead de teste', '(00) 90000-0000', 'teste@example.com')
+    body: montarCorpoEmail_('Lead de teste', '(00) 90000-0000', 'teste@example.com'),
+    htmlBody: montarHtmlEmail_('Lead de teste', '(00) 90000-0000', 'teste@example.com')
   });
   Logger.log('E-mail de teste solicitado ao MailApp. Verifique sua caixa de entrada e spam.');
 }
@@ -86,6 +198,10 @@ function montarCorpoEmail_(nome, whatsapp, email) {
     'Nome: ' + limpar_(nome),
     'WhatsApp: ' + limpar_(whatsapp),
     'E-mail: ' + limpar_(email),
+    '',
+    gerarLinkWhatsApp_(whatsapp)
+      ? 'Conversar pelo WhatsApp: ' + gerarLinkWhatsApp_(whatsapp)
+      : 'WhatsApp: confira se o número está correto.',
     '',
     'Consulte a planilha de leads para acompanhar o atendimento.',
     '',
@@ -117,7 +233,10 @@ function processarEmailsTeste() {
       const whatsapp = row[COL.whatsapp - 1];
       const email = row[COL.email - 1];
       const status = row[COL.statusEmail - 1];
-      if (status || !nome || !whatsapp || !email) return;
+      if (!nome || !whatsapp || !email) return;
+      // O link da planilha é independente do status de envio do e-mail.
+      aplicarLinkWhatsApp_(sh, linha, whatsapp);
+      if (status) return;
 
       // Marca antes de enviar para não repetir automaticamente após interrupções.
       sh.getRange(linha, COL.statusEmail).setValue('EM_ENVIO');
@@ -130,7 +249,8 @@ function processarEmailsTeste() {
           to: destinatario,
           subject: 'MFX | Novo contato recebido (teste) - ' + limpar_(nome),
           name: 'MFX - Alertas de Leads',
-          body: montarCorpoEmail_(nome, whatsapp, email)
+          body: montarCorpoEmail_(nome, whatsapp, email),
+          htmlBody: montarHtmlEmail_(nome, whatsapp, email)
         });
         sh.getRange(linha, COL.statusEmail).setValue('ENVIADO');
         sh.getRange(linha, COL.retornoEmail)
@@ -163,7 +283,9 @@ function processarLeadsTeste() {
       const whatsapp = row[COL.whatsapp - 1];
       const email = row[COL.email - 1];
       const status = row[COL.statusWhatsApp - 1];
-      if (status || !nome || !whatsapp || !email) return;
+      if (!nome || !whatsapp || !email) return;
+      aplicarLinkWhatsApp_(sh, linha, whatsapp);
+      if (status) return;
 
       sh.getRange(linha, COL.statusWhatsApp).setValue('EM_ENVIO');
       SpreadsheetApp.flush();

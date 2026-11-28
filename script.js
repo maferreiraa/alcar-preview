@@ -59,8 +59,6 @@ if (form && resultado) {
       return;
     }
 
-    const msg = encodeURIComponent(`Olá, João! Fiz uma estimativa na calculadora de lumens da Alçar.\n\nAmbiente: ${ambienteTexto}\nÁrea: ${area}m²\nTipo de iluminação: ${tipoTexto}\nFluxo luminoso estimado (simulação): ${Math.round(lumensAjustados)} lm\nEquivalência matemática de fita LED: ${metrosFita.toFixed(1)} m\n\nSei que esta estimativa não substitui projeto luminotécnico. Gostaria de avaliar esse projeto com você.`);
-
     resultado.innerHTML = `
       <span class="result-label">Resultado estimado</span>
       <h3>${ambienteTexto}</h3>
@@ -76,7 +74,7 @@ if (form && resultado) {
         </div>
       </div>
       <p>Esta é apenas uma simulação matemática. A metragem equivalente de fita LED não indica quantos metros instalar. Um profissional deverá avaliar a distribuição da luz, as perdas, a aplicação e os requisitos de segurança.</p>
-      <a class="btn btn-primary glow full" style="margin-top:18px" href="https://wa.me/5534987210841?text=${msg}" target="_blank" rel="noopener">Enviar meu projeto para análise no WhatsApp</a>
+      <button type="button" data-demo-contact class="btn btn-primary glow full" style="margin-top:18px">Solicitar análise técnica (demonstração)</button>
     `;
   });
 }
@@ -132,3 +130,21 @@ document.addEventListener('keydown', (event) => {
 });
 
 // Na prévia não há coleta nem envio de dados pessoais.
+
+/* Links de WhatsApp desativados somente na prévia de portfólio.
+ * O evento delegado também atende ao botão criado após o cálculo. */
+const demoContactDialog = document.getElementById('demoContactDialog');
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-demo-contact]');
+  if (!trigger) return;
+  event.preventDefault();
+  if (demoContactDialog && typeof demoContactDialog.showModal === 'function') {
+    demoContactDialog.showModal();
+  }
+});
+document.getElementById('closeDemoContact')?.addEventListener('click', () => {
+  demoContactDialog?.close();
+});
+demoContactDialog?.addEventListener('click', (event) => {
+  if (event.target === demoContactDialog) demoContactDialog.close();
+});

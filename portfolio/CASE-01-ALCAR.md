@@ -5,6 +5,8 @@
 
 **Prévia navegável:** https://maferreiraa.github.io/alcar-preview/
 
+**Apresentação do case:** https://maferreiraa.github.io/alcar-preview/portfolio/alcar.html
+
 ## Em uma frase
 
 Landing page responsiva com posicionamento premium para serviços elétricos de alto padrão, simulação interativa de iluminação, material técnico e arquitetura de captação de leads com notificações por WhatsApp e e-mail em testes separados.
@@ -49,6 +51,8 @@ Landing page responsiva com posicionamento premium para serviços elétricos de 
 - Estrutura de captação por formulário pensada para integração com planilha.
 - Protótipo separado em Google Apps Script para notificar um destinatário por WhatsApp e e-mail, com controle de status independente por canal.
 - Teste básico de mensagem `hello_world` recebido no segundo WhatsApp de teste; mensagem de e-mail de teste recebida na caixa de entrada.
+- Em teste isolado, o e-mail incluiu botão de abrir a conversa pelo WhatsApp, e o telefone de um lead fictício ficou clicável na coluna C da planilha.
+- Teste manual de prevenção de duplicidade confirmado: a segunda execução do envio de e-mail não gerou nova notificação para a mesma linha marcada como enviada.
 - **Não concluído:** modelo personalizado `alerta_novo_lead` ainda sujeito à aprovação da Meta, automação conjunta não homologada e formulário real não conectado à prévia pública.
 
 ### 5. Preparação para mecanismos de busca
@@ -87,7 +91,10 @@ Landing page responsiva com posicionamento premium para serviços elétricos de 
 | Visual responsivo | Avaliação visual em desktop e celular durante o desenvolvimento | Refinado; testes finais pendentes |
 | Simulação matemática | Cinco cenários executados com código, incluindo entradas inválidas | Teste lógico passou |
 | Checklist em PDF | Arquivo localizado no GitHub do projeto original | Arquivo existe; abertura em navegador a confirmar |
-| E-mail de teste | Teste manual com dados fictícios | Recebido |
+| E-mail de teste | Teste manual com dados fictícios | Recebido na caixa de entrada |
+| E-mail com botão de WhatsApp | Teste manual no endereço de e-mail da autora | Funcionou |
+| WhatsApp clicável na planilha | Teste manual com segundo número da autora | Funcionou |
+| Prevenção de e-mail duplicado | Reexecução com status já preenchido | Não gerou novo e-mail |
 | WhatsApp básico | Template `hello_world` da Meta | Recebido |
 | Modelo com dados do lead | `alerta_novo_lead` | Em análise na última verificação |
 | Formulário público → planilha → ambos os alertas | Integração ponta a ponta | **Ainda não comprovada** |
@@ -106,6 +113,6 @@ Landing page responsiva com posicionamento premium para serviços elétricos de 
 
 **Alçar Serviços Elétricos — Landing page premium (conceito)**
 
-Experiência responsiva para um serviço técnico de alto padrão, com simulador interativo de iluminação, material de apoio e protótipo de notificações de leads por WhatsApp e e-mail. Desenvolvimento em HTML, CSS e JavaScript, com integrações em fase de homologação.
+Experiência responsiva para um serviço técnico de alto padrão, com simulador ilustrativo de iluminação, checklist em PDF e protótipo separado de notificações de leads. Os testes de e-mail com botão de WhatsApp e telefone clicável na planilha passaram; a automação conjunta segue em homologação.
 
 **Link:** https://maferreiraa.github.io/alcar-preview/

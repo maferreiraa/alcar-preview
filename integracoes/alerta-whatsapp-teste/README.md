@@ -53,3 +53,27 @@ Mantenha as propriedades Meta que você já cadastrou:
 - Apps Script impõe **cotas diárias de envio** e exige permissão para o serviço `MailApp`: https://developers.google.com/apps-script/reference/mail/mail-app
 - Modelo do WhatsApp necessita aprovação. Alguns testes e mensagens podem estar sujeitos a políticas de cobrança.
 - Use dados fictícios na prévia. Numa entrega comercial: limitar o acesso à planilha, esclarecer tratamento de dados pessoais, confirmar que o e-mail destinatário é autorizado e validar consentimento/avisos conforme o contexto.
+
+## Nova funcionalidade: abrir a conversa com o lead no WhatsApp
+
+A versão atualizada do `Code.gs` inclui:
+
+- `atualizarLinksWhatsappTeste()`: converte os números **válidos** já presentes na coluna C da aba `LeadsTeste` em links clicáveis `https://wa.me/55DDDNUMERO`, sem modificar o texto visível nem criar novos registros.
+- `testarEmailComLinkWhatsapp()`: envia **um único e-mail fictício** para `EMAIL_ALERT_RECIPIENT`, incluindo um botão HTML **Conversar pelo WhatsApp** que aponta para o **seu próprio segundo número de teste**, obtido de `META_RECIPIENT`. Também inclui o link em texto simples.
+- `inserirLeadFicticioComMeuNumero()`: cria **um lead de demonstração** com o segundo número de teste, deixa as colunas de status vazias e já coloca o link na coluna C.
+- `processarEmailsTeste()`: o e-mail por linha passa a incluir botão, quando há telefone válido, e marca o status em G/H como antes. **Não reenvia** e-mails com G já marcado.
+
+### Como testar antes da aprovação da Meta
+
+1. Copie novamente o **arquivo inteiro** `Code.gs` atualizado do GitHub para o editor de Apps Script e salve. O arquivo no GitHub não sincroniza sozinho com o Google.
+2. Para ver o botão no e-mail: execute **`testarEmailComLinkWhatsapp`**. Não altera a planilha.
+3. O lead fictício inicial `(00) 90000-0000` **não é um telefone válido** e por isso não recebe link.
+4. Para testar o link da planilha sem informar seu telefone na conversa ou no código, execute **`inserirLeadFicticioComMeuNumero`**. A função busca `META_RECIPIENT` nas propriedades do script e adiciona **nova linha fictícia** com telefone clicável. Em seguida, confirme o link na célula da coluna **C**.
+5. Se existir uma linha com telefone brasileiro válido já na planilha, execute `atualizarLinksWhatsappTeste` para torná-lo clicável. Essa função **não dispara nenhum aviso**.
+6. Não execute `processarLeadsTeste`, `processarNotificacoesTeste` ou `ativarNotificacoesTeste` enquanto `alerta_novo_lead` estiver em análise.
+
+**Limites:** telefones apenas têm o formato validado (DDD + número brasileiros); isso não comprova que a pessoa é titular do WhatsApp. Valores inválidos são mantidos sem link. O link abre uma conversa com o número indicado, mas não envia automaticamente mensagem alguma.
+
+### Botão de contato dentro do alerta recebido pelo WhatsApp
+
+É tecnicamente possível usar um botão de **URL dinâmica** em um template de mensagem da Meta, sujeito às regras e à aprovação da plataforma. **Não adicionamos agora esse botão**, porque o template `alerta_novo_lead` já foi enviado para análise, e modificá-lo exigiria rever seu formato/solicitar nova aprovação. Depois que o fluxo atual for validado, podemos criar um **novo modelo separado** com o botão, testar suas regras e acrescentar o parâmetro dinâmico ao payload. O e-mail e a planilha já são utilizáveis independentemente disso.

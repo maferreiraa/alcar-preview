@@ -298,3 +298,20 @@ p{line-height:1.75}
   .hero-mobile-message em{font-style:normal;color:#86b9ea}
   .hero-mobile-subtitle{font-size:clamp(13px,3.6vw,17px);line-height:1.5;max-width:28ch;color:#f3f5f7}
 }
+
+/* Mobile hero final: apenas fotografia, sem texto minúsculo duplicado */
+@media(max-width:640px){
+  .hero-image-card{position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate}
+  .hero-image-card>img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:100% 50%;
+    filter:saturate(.9) contrast(1.04);
+  }
+  .hero-image-card:after{display:none}
+  .hero-mobile-message{display:none!important}
+  .hero-copy{padding:0 4px}
+  .hero-copy .eyebrow{font-size:.75rem;letter-spacing:.11em}
+  .hero-copy h1{font-size:clamp(1.85rem,7.6vw,2.65rem);line-height:1.15;letter-spacing:-.035em;overflow-wrap:normal}
+  .hero-copy p{font-size:1rem;line-height:1.65}
+  .hero-grid{gap:28px}
+}

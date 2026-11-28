@@ -8,6 +8,15 @@ if (menuToggle && navMenu) {
     menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
   });
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+      navMenu.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu');
+      menuToggle.focus();
+    }
+  });
+
   navMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('active');
@@ -19,16 +28,6 @@ if (menuToggle && navMenu) {
 
 const form = document.getElementById('lumensForm');
 const resultado = document.getElementById('resultado');
-
-const ambientes = {
-  '150': 'Ambiente residencial leve',
-  '200': 'Ambiente social/intermediário',
-  '120': 'Ambiente de descanso',
-  '300': 'Ambiente funcional',
-  '250': 'Ambiente de uso frequente',
-  '400': 'Ambiente de trabalho/alta atenção',
-  '100': 'Circulação'
-};
 
 if (form && resultado) {
   form.addEventListener('submit', (event) => {
@@ -42,7 +41,7 @@ if (form && resultado) {
     const ambienteTexto = ambienteSelect.options[ambienteSelect.selectedIndex].text.split('—')[0].trim();
     const tipoTexto = document.getElementById('tipoIluminacao').options[document.getElementById('tipoIluminacao').selectedIndex].text;
 
-    if (!area || area <= 0 || !lumensMetro || lumensMetro <= 0) {
+    if (!Number.isFinite(area) || area < 1 || !Number.isFinite(lumensMetro) || lumensMetro < 100 || !Number.isFinite(lux) || !Number.isFinite(fator)) {
       resultado.innerHTML = `
         <span class="result-label">Atenção</span>
         <h3>Confira os dados preenchidos.</h3>
@@ -98,6 +97,7 @@ function closeModal() {
   checklistModal.classList.remove('active');
   checklistModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  if (checklistModal.contains(document.activeElement)) document.activeElement.blur();
   previouslyFocusedElement?.focus();
 }
 
@@ -116,58 +116,14 @@ if (checklistModal) {
 }
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeModal();
+  if (!checklistModal?.classList.contains('active')) return;
+  if (event.key === 'Escape') { closeModal(); return; }
+  if (event.key !== 'Tab') return;
+  const controls = [...checklistModal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled])')];
+  if (!controls.length) return;
+  const first = controls[0], last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
 
-const appsScriptUrl = null; // Integração desativada exclusivamente na prévia.
-const checklistPdfUrl = "assets/checklist-alcar.pdf";
-
-if (checklistForm) {
-  checklistForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const submitButton = checklistForm.querySelector("button[type='submit']");
-    submitButton.textContent = "Enviando...";
-    submitButton.disabled = true;
-
-    const formData = {
-      nome: checklistForm.nome.value,
-      whatsapp: checklistForm.whatsapp.value,
-      email: checklistForm.email.value,
-      profissao: checklistForm.profissao.value
-    };
-
-    try {
-      await fetch(appsScriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
-
-      // no-cors não permite confirmar se o servidor gravou os dados.
-      // A abertura ocorre por link na própria página, evitando pop-ups bloqueados.
-      const existingLink = document.getElementById('checklistDownloadLink');
-      if (existingLink) existingLink.remove();
-      const link = document.createElement('a');
-      link.id = 'checklistDownloadLink';
-      link.href = checklistPdfUrl;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = 'Abrir checklist em PDF';
-      link.className = 'btn btn-primary full';
-      link.style.marginTop = '14px';
-      checklistForm.after(link);
-      submitButton.textContent = 'Dados enviados; abra o checklist abaixo';
-      checklistForm.reset();
-
-    } catch (error) {
-      alert("Não foi possível enviar seus dados. Tente novamente.");
-    } finally {
-      if (!document.getElementById("checklistDownloadLink")) submitButton.textContent = "Acessar checklist agora";
-      submitButton.disabled = false;
-    }
-  });
-}
+// Na prévia não há coleta nem envio de dados pessoais.

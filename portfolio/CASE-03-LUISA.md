@@ -15,7 +15,7 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 
 ## Problema de experiência observado no projeto original
 
-- Hero dependia de iframe do YouTube reproduzido automaticamente, potencialmente pesado e sensível a bloqueios de reprodução.
+- O hero original já tinha vídeo do YouTube em autoplay e looping: diferencial criativo a preservar. O desenvolvimento refinou o enquadramento responsivo, a camada de contraste e a organização visual sem removê-lo.
 - Navegação desaparecia em telas até 900px sem menu substituto.
 - Texto do hero tinha line-height muito apertado (.95), prejudicando leitura.
 - Vitrine continha três nomes narrativos com fotos de banco de imagens, mas botões levavam para um número real de WhatsApp — no estudo estes imóveis não podem ser tratados como anúncios.
@@ -26,7 +26,7 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 
 ### Identidade e primeira dobra
 - Preserva o vocabulário visual verde-escuro, creme, terracota e tipografia serifada do original.
-- Hero de fotografia ampla, degradê e texto HTML legível, com CTA para explorar a vitrine conceitual.
+- Hero com vídeo original do YouTube em autoplay mudo e looping, enquadramento responsivo, degradê de contraste e texto HTML legível; imagem ilustrativa funciona como fallback visual.
 - Aviso visível de estudo de portfólio, sem atendimento real.
 
 ### Mobile e experiência de navegação
@@ -42,8 +42,8 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 - Imagens externas do Unsplash tratadas explicitamente como **ilustrativas** e não imóveis anunciados.
 
 ### Vídeo e desempenho
-- Remove o iframe automático do hero.
-- Preserva vídeo de referência da versão original, inserido apenas após clicar para assistir.
+- Preserva o vídeo de fundo original no hero, com autoplay, mute, loop, playsinline e controles ocultos. A reprodução automática pode variar de acordo com políticas do navegador e disponibilidade do YouTube.
+- Mantém a seção de filme/tour na posição original da jornada, permitindo assistir ao vídeo com controles e áudio mediante clique, separadamente do fundo decorativo mudo.
 - Miniaturas e fotografias abaixo da primeira dobra marcadas para lazy loading; primeiro visual marcado com prioridade alta.
 - Sem frameworks de interface, bibliotecas de animação, pixels, checkout ou endpoints de leads.
 
@@ -54,7 +54,7 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 - A cópia foi trabalhada como *exercício demonstrativo*, e não como estratégia final aprovada pela marca ou pela agência.
 
 ## Stack técnico
-HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilustrativas Unsplash e reprodução sob demanda do YouTube. Prévia hospedada no GitHub Pages.
+HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilustrativas Unsplash, vídeo do YouTube em autoplay/loop no hero e reprodução sob demanda com controles na seção de filme. Prévia hospedada no GitHub Pages.
 
 ## Escopo e evidências
 
@@ -62,7 +62,8 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 | --- | --- |
 | Redesign e código independente no GitHub | Concluído |
 | Hero, menu mobile, filtros e diálogos | Implementados |
-| Vídeo sob demanda | Implementado; reprodução externa sujeita ao YouTube |
+| Vídeo do hero (autoplay e loop) | Configurado no código; depende de permissão de autoplay do navegador e do YouTube |
+| Vídeo sob demanda na seção filme | Implementado; reprodução externa sujeita ao YouTube |
 | Assets de banco de imagens | Referências externas; verificar no navegador |
 | Links de atendimento reais | Não existem na prévia |
 | PageSpeed / Core Web Vitals | Ainda não medidos para esta prévia |
@@ -72,7 +73,7 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 
 ## Mensagem para agência
 
-"A MFX Creativee transforma o direcionamento criativo da agência em landing pages responsivas, com acabamento visual, componentes funcionais e atenção à experiência do usuário. Neste estudo para a vertical imobiliária, a entrega demonstra direção de interface editorial, menus mobile, filtros, vídeo sob demanda e preservação do ambiente de demonstração."
+"A MFX Creativee transforma o direcionamento criativo da agência em landing pages responsivas, com acabamento visual, componentes funcionais e atenção à experiência do usuário. Neste estudo para a vertical imobiliária, a entrega demonstra direção de interface editorial, menus mobile, filtros, vídeo em looping no hero, reprodução sob demanda na seção de filme e preservação do ambiente de demonstração."
 
 ## Pendências para divulgação externa
 - Revisar visual no desktop e mobile e validar links de imagem e vídeo em navegador real.
@@ -83,6 +84,6 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 ## Texto resumido para card de portfólio
 **Luísa Santana — Imóveis com História | Landing page editorial (estudo)**
 
-Experiência imobiliária de apresentação premium, com hero fotográfico, vitrine conceitual filtrável, storytelling e menu mobile. Implementada com HTML, CSS e JavaScript, sem integrações comerciais ativas ou imóveis anunciados.
+Experiência imobiliária de apresentação premium, com hero em vídeo automático e looping, vitrine conceitual filtrável, storytelling e menu mobile. Implementada com HTML, CSS e JavaScript, sem integrações comerciais ativas ou imóveis anunciados.
 
 **Prévia:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/

@@ -35,7 +35,8 @@
   buttons.forEach(button => button.addEventListener("click", event => {
     event.preventDefault();
     if (authorized) {
-      const link = "https://wa.me/" + number;
+      const message = String(cfg.whatsappMessage || "").trim();
+      const link = "https://wa.me/" + number + (message ? "?text=" + encodeURIComponent(message) : "");
       const w = window.open(link, "_blank", "noopener,noreferrer");
       if (!w) window.location.assign(link);
     } else {

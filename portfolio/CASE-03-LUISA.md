@@ -43,7 +43,7 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 
 ### Vídeo e desempenho
 - Preserva o vídeo de fundo original no hero, com autoplay, mute, loop, playsinline e controles ocultos. A reprodução automática pode variar de acordo com políticas do navegador e disponibilidade do YouTube.
-- Mantém a seção de filme/tour na posição original da jornada, permitindo assistir ao vídeo com controles e áudio mediante clique, separadamente do fundo decorativo mudo.
+- A versão revisada para apresentação ao público mantém o vídeo no hero e remove as seções independentes de filme e contato, a pedido da responsável pelo portfólio.
 - Miniaturas e fotografias abaixo da primeira dobra marcadas para lazy loading; primeiro visual marcado com prioridade alta.
 - Sem frameworks de interface, bibliotecas de animação, pixels, checkout ou endpoints de leads.
 
@@ -54,7 +54,7 @@ Este projeto é um **estudo de portfólio**, não uma prova de contratação, au
 - A cópia foi trabalhada como *exercício demonstrativo*, e não como estratégia final aprovada pela marca ou pela agência.
 
 ## Stack técnico
-HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilustrativas Unsplash, vídeo do YouTube em autoplay/loop no hero e reprodução sob demanda com controles na seção de filme. Prévia hospedada no GitHub Pages.
+HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilustrativas Unsplash, vídeo do YouTube em autoplay/loop no hero. Prévia hospedada no GitHub Pages.
 
 ## Escopo e evidências
 
@@ -63,7 +63,7 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 | Redesign e código independente no GitHub | Concluído |
 | Hero, menu mobile, filtros e diálogos | Implementados |
 | Vídeo do hero (autoplay e loop) | Configurado no código; depende de permissão de autoplay do navegador e do YouTube |
-| Vídeo sob demanda na seção filme | Implementado; reprodução externa sujeita ao YouTube |
+| Vídeo autônomo na seção filme | Removido da versão pública, que prioriza o vídeo no hero |
 | Assets de banco de imagens | Referências externas; verificar no navegador |
 | Links de atendimento reais | Não existem na prévia |
 | PageSpeed / Core Web Vitals | Ainda não medidos para esta prévia |
@@ -73,7 +73,7 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 
 ## Mensagem para agência
 
-"A MFX Creativee transforma o direcionamento criativo da agência em landing pages responsivas, com acabamento visual, componentes funcionais e atenção à experiência do usuário. Neste estudo para a vertical imobiliária, a entrega demonstra direção de interface editorial, menus mobile, filtros, vídeo em looping no hero, reprodução sob demanda na seção de filme e preservação do ambiente de demonstração."
+"A MFX Creativee transforma o direcionamento criativo da agência em landing pages responsivas, com acabamento visual, componentes funcionais e atenção à experiência do usuário. Neste estudo para a vertical imobiliária, a entrega demonstra direção de interface editorial, menus mobile, filtros, vídeo em looping no hero, LPs individuais e preservação das integrações desativadas."
 
 ## Pendências para divulgação externa
 - Revisar visual no desktop e mobile e validar links de imagem e vídeo em navegador real.
@@ -100,3 +100,7 @@ A arquitetura de leads foi documentada em `integracoes/luisa-mvp/Code.gs` como *
 - Exemplo de matéria: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materia/?id=apartamentos-antigos
 
 **Pendências de QA adicionais:** autenticação em GitHub e salvamento de entrada no CMS, publicação real do JSON, responsividade, imagens, reprodução do hero, formulário demo e teste do Apps Script apenas com dados fictícios. Nenhuma nota PageSpeed está afirmada para a versão expandida.
+
+## Ajuste de apresentação ao visitante
+
+A página principal foi refinada para parecer uma experiência editorial imobiliária direcionada ao público final, não um relatório de implementação. Removidas as seções numeradas 04 (filme independente) e 06 (contato explicativo). A seção de matérias foi renumerada para 04 e a sequência restante foi preservada. O vídeo principal no hero, a vitrine, as LPs individuais e o WhatsApp flutuante continuam. As informações necessárias para esclarecer a natureza ilustrativa dos imóveis e o estado inativo da captação permanecem discretas no site.

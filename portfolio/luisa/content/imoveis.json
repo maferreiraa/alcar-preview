@@ -49,5 +49,27 @@
     "imagem_url": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600&auto=format&fit=crop",
     "imagem_upload": "",
     "galeria": []
+  },
+  {
+    "id": "teste-imovel",
+    "titulo": "Casa Jardim das Memórias",
+    "categoria": "casa",
+    "publicado": true,
+    "demonstrativo": true,
+    "resumo": "Uma casa onde a luz natural encontra a arquitetura contemporânea. Ambientes acolhedores, jardim privativo e detalhes que transformam cada espaço em um convite para viver novas histórias.",
+    "descricao": "Algumas casas conquistam pelo primeiro olhar. Outras revelam seu encanto aos poucos, em cada detalhe.\n\nA Casa Jardim das Memórias reúne o conforto da arquitetura contemporânea com a sensação acolhedora de um verdadeiro lar.\n\nA sala de estar se conecta à área de jantar, criando um ambiente integrado e iluminado. Grandes aberturas valorizam a entrada de luz natural, enquanto os acabamentos em madeira acrescentam aconchego e personalidade.\n\nSão três quartos, incluindo uma suíte, pensados para proporcionar privacidade e tranquilidade.\n\nNa área externa, um jardim privativo oferece espaço para encontros, momentos de descanso e novas memórias em família.\n\nMais do que um imóvel, um lugar para começar um novo capítulo.\n\nDestaques do imóvel:\n\n- 185 m² de área construída\n- 3 quartos, sendo 1 suíte\n- Sala de estar e jantar integradas\n- Cozinha ampla\n- Jardim privativo\n- 2 vagas de garagem\n- Arquitetura contemporânea\n\nGostou deste imóvel?\n\nPreencha o formulário e descubra mais detalhes sobre essa oportunidade.",
+    "localizacao": "Jardim Patrícia - Uberlândia",
+    "area": "185m²",
+    "quartos": "3 quartos sendo 1 suíte",
+    "vagas": "2",
+    "preco": "R$ 780.000,00",
+    "imagem_url": "",
+    "imagem_upload": "/alcar-preview/portfolio/luisa/uploads/WhatsApp Image 2025-08-06 at 8.14.38 AM.jpeg",
+    "galeria": [
+      "/alcar-preview/portfolio/luisa/uploads/WhatsApp Image 2025-08-06 at 8.17.49 AM (1)(1).jpeg",
+      "/alcar-preview/portfolio/luisa/uploads/WhatsApp Image 2025-08-06 at 8.17.48 AM (2)(1).jpeg",
+      "/alcar-preview/portfolio/luisa/uploads/WhatsApp Image 2025-08-06 at 8.17.49 AM (2).jpeg",
+      "/alcar-preview/portfolio/luisa/uploads/WhatsApp Image 2025-08-06 at 8.17.48 AM (2)(1).jpeg"
+    ]
   }
 ]

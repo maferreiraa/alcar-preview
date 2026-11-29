@@ -5,6 +5,8 @@ backend:
   name: github
   repo: maferreiraa/alcar-preview
   branch: main
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.maferreiraa.workers.dev
 
 site_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
 display_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/

@@ -1,60 +1,46 @@
-# Luísa Santana — Imóveis com História | Prévia de portfólio
+# Luísa Santana — Imóveis com História | Site de demonstração
 
-**Prévia:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+**Case 03 da MFX Creativee — FECHADO como peça de portfólio.**
 
-**Case MFX:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa-case.html
+- **Site:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+- **Case HTML para agências:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa-case.html
+- **Painel de edição (acesso restrito):** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/
+- **Todos os imóveis:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/imoveis/
+- **Todas as matérias:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materias/
+- **Escopo e comprovações:** https://github.com/maferreiraa/alcar-preview/blob/main/portfolio/CASE-03-LUISA.md
 
-**Documentação:** https://github.com/maferreiraa/alcar-preview/blob/main/portfolio/CASE-03-LUISA.md
+## Apresentação pública
 
-## Origem e preservação
-Fonte consultada: maferreiraa/luisaimoveis (main). A origem não foi alterada.
-Os textos e a identidade da marca derivam do projeto original; as mudanças são um exercício demonstrativo de UX, design e implementação.
+Site editorial imobiliário com o vídeo original em autoplay mudo e looping no hero; visual verde profundo, creme e terracota; menu mobile; seção de imóveis, manifesto de marca e matérias. A página principal foi desenhada para a experiência do público final. Os detalhes de tecnologia e de implementação ficam na apresentação do Case 03, não na homepage da Luísa.
 
-## Implementado
-- Hero com vídeo original do YouTube em autoplay mudo e looping, em tela cheia, com degradê e imagem estática de contingência.
-- Identidade preservada (verde, terracota, creme; Cormorant Garamond e Manrope).
-- Navegação mobile com botão acessível.
-- Sliders de imóveis e matérias: 3 cards visíveis no desktop (>800px) e 1 no mobile (até 800px), com setas, gesto de deslizar e navegação por teclado.
-- Diálogos de detalhes, sem preços, contatos ou disponibilidade inventados.
-- Vídeo original preservado no hero, em autoplay mudo e looping; a seção independente de vídeo foi removida para priorizar a primeira dobra.
-- Seção de pautas editoriais — títulos conceituais, não artigos publicados.
-- Página principal termina nas matérias; sem bloco final de contato. WhatsApp flutuante permanece em toda a navegação e formulário nas LPs individuais continua em modo inativo.
-- Meta robots noindex,nofollow; nenhum pixel e nenhuma integração que envie dados de leads.
+As vitrines de imóveis e matérias exibem **3 cards no desktop / 1 no mobile**, com setas e rolagem horizontal, mostrando primeiro as entradas recém-cadastradas. O link **VER TODOS** leva às listagens completas, restritas aos itens `publicado: true`. A página de imóveis tem filtros para casas e apartamentos.
 
-## Verificações realizadas
-- Presença de todos os arquivos HTML, CSS, JS e documentação no GitHub.
-- HTML com um único H1; âncoras internas válidas e IDs únicos.
-- JS sintaticamente válido, filtros e dados das três entradas presentes.
-- CSS com chaves balanceadas e media queries para 1050 / 800 / 600 px.
-- Links comerciais reais ausentes da prévia.
-- Ainda não realizados: teste visual em navegador desktop/mobile, PageSpeed e verificação do autoplay/loop do YouTube em navegadores reais. A reprodução automática pode variar conforme bloqueios do navegador e condições de rede.
+Cada imóvel possui sua própria LP em `imovel/?id=...`, com imagem, narrativa, informações opcionais, galeria e formulário de interesse. Cada matéria possui página em `materia/?id=...`, com categoria, título, resumo, imagem e conteúdo completo.
 
-## Importante para portfólio
-Fotos de banco de imagens são ilustrativas. Não apresentar propriedades ou atendimentos como reais, nem afirmar vínculo comercial com a pessoa/marca referenciada sem validação aplicável. Usar a página como estudo demonstrativo de redesign.
+## Painel de conteúdo
 
-A apresentação do Case 03 segue a identidade MFX Creativee. A landing page usa a identidade própria do conceito Luísa.
+- Sveltia CMS com autenticação pelo Sveltia CMS Additions hospedado em Cloudflare Workers e integração autorizada ao GitHub.
+- Campos editáveis para imóveis e notícias, upload de imagens, visibilidade e publicação.
+- Recomendações de tamanho de upload no editor: **1920 × 1080 px** (capa de imóvel), **1600 × 900 px** (capa de matéria), **1200 × 800 px** (galeria de imóvel).
+- As alterações são gravadas em `content/imoveis.json` e `content/materias.json` no GitHub e ficam públicas **após** o deploy do GitHub Pages; não são publicações instantâneas em um banco de dados.
+- O rótulo **Publicar** é um ajuste de interface; a operação subjacente continua sendo o salvamento normal do CMS.
 
-## MVP adicional — Painel + LPs por imóvel
+## Atendimento e integrações
 
-- **Admin Sveltia CMS + Additions (Cloudflare)**: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ . Conta com acesso por usuário/senha própria para editor, publicando por integração GitHub App. O fluxo real de criação de matéria/imóvel já foi exercitado pela responsável; a autenticação e as permissões de produção exigem validação adicional.
-- **Catálogo editável:** `content/imoveis.json` e `content/materias.json`, com criação/edição/exclusão via painel e publicação por commit/deploy.
-- **LP individual:** `imovel/?id=casarao-janelas-verdes`, com conteúdo específico, galeria opcional, CTA e formulário de interesse.
-- **Matéria individual:** `materia/?id=apartamentos-antigos`.
-- **Botão flutuante WhatsApp:** em todo o site e páginas internas; no protótipo mostra explicação, sem abrir contato real. A configuração pública só aceita número autorizado.
-- **Captação:** formulário de nome, WhatsApp, e-mail, consentimento e origem; simula o envio sem armazenar dados. O Apps Script `../../integracoes/luisa-mvp/Code.gs` é um **modelo não implantado**, com proposta de planilha + notificações independentes e status.
-- **Não homologado:** envio de formulário real, planilha de leads e notificações ao destinatário. A interface editorial e o salvamento no GitHub têm registros criados no teste; desempenho e responsividade exigem teste visual de navegador.
-- **Cuidados:** uma conta GitHub com escrita no repositório poderá alterar outros arquivos do mesmo repositório. Para entregar a uma cliente real, isolar o site em repositório próprio e configurar autenticação mais amigável, além de LGPD e anti-spam.
+O WhatsApp flutuante abre um contato MFX fornecido pela responsável pelo portfólio. O formulário de interesse exibe nome, WhatsApp, e-mail e origem do imóvel, mas **não envia nem armazena leads reais** neste MVP.
 
-## Ajuste editorial de apresentação ao público final
-- Removidas da homepage as seções 04 (filme complementar) e 06 (CTA explicativo de contato).
-- Renumerada a seção de matérias para 04, sem mexer na sequência das seções restantes.
-- Removidos aviso superior MFX e textos de engenharia/demonstração da interface de leitura; detalhes técnicos ficam na documentação.
-- Adaptados textos de cards, imóveis e matérias para leitura de visitantes, com ressalvas discretas sobre a natureza ilustrativa das propriedades e o formulário sem envio.
+O script `integracoes/luisa-mvp/Code.gs` é um modelo não implantado de planilha e notificações por e-mail/WhatsApp; precisa de credenciais próprias, validação de segurança, consentimento, anti-spam e homologação antes de qualquer uso comercial.
 
-## 2026-11-28 — Sliders responsivos e listagens completas
+## Diferencial a oferecer futuramente
 
-- Em `/portfolio/luisa/`, imóveis e matérias usam sliders horizontais que apresentam **3 cards por vez no desktop** (largura maior que 800px) e **1 por vez no celular** (800px ou menos). Botões de navegação, rolagem por toque e indicadores ajudam a descobrir o conteúdo.
-- As publicações mais recentes aparecem primeiro: o editor Sveltia insere novos itens ao fim dos arrays JSON e o JavaScript inverte a sequência de exibição. A ordem das entradas originais permanece no arquivo; edições não devem alterar sua posição por si só.
-- O conteúdo público é restrito a `publicado === true`, tanto nos sliders quanto nas listagens. Despublicar no painel retira os itens dessas vitrines e suas páginas individuais.
-- Links **VER TODOS** abaixo dos sliders levam a `/portfolio/luisa/imoveis/` e `/portfolio/luisa/materias/`, que exibem **todos** os itens visíveis, com filtro de casas/apartamentos na primeira.
-- Código compartilhado: `catalogo.js` para ambas as visualizações, `carrossel.css` para responsividade; sem plugins de carrossel, sem criar dados duplicados e sem afetar o hero em vídeo.
+**Agente Editorial de IA configurado com a voz da marca — MÓDULO OPCIONAL, NÃO IMPLEMENTADO.**
+
+O serviço pode ser proposto à agência para apoiar a produção de títulos, descrições de imóveis/produtos, artigos, resumos e textos de páginas internas, a partir de informações reais, exemplos aprovados e diretrizes de comunicação. O responsável revisa a proposta de texto e publica pelo painel.
+
+Este MVP não inclui um agente em operação, nem publicação automática por IA.
+
+## Status e limites
+
+O fluxo básico do CMS foi usado para publicar registros de teste no repositório. O código e as páginas do site estão no GitHub Pages. A visualização em cada dispositivo, a performance e a acessibilidade devem continuar sendo validadas em testes específicos.
+
+A origem `maferreiraa/luisaimoveis` foi usada como referência e não foi alterada. Fotos e imóveis da demonstração são ilustrativos. Não afirmar contratação, autorização comercial da marca, anúncios reais, métricas PageSpeed não medidas, vendas ou leads efetivos.

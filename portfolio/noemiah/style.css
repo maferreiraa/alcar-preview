@@ -426,3 +426,100 @@ button[data-preview-action]{font-family:inherit}
   .ticket-card .price-block strong{font-size:clamp(2.7rem,10vw,3.5rem)}
   .final-cta .center-actions{display:grid;grid-template-columns:1fr}
 }
+
+/* V3 — Corrige colisões visuais nos cards START/VIP em telas estreitas.
+   Regras anteriores deixavam o check de 20px sobre o texto (padding de 28px)
+   e o CTA fixo cobria o rodapé do card. */
+.ticket-card .benefits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 0;
+  margin: 16px 0 24px;
+  min-width: 0;
+}
+.ticket-card .benefits li,
+.ticket-card .benefits.included li,
+.ticket-card .benefits.vip-benefits li {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 12px 14px 12px 52px;
+  border-radius: 12px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+.ticket-card .benefits li::before,
+.ticket-card .benefits.included li::before,
+.ticket-card .benefits.vip-benefits li::before {
+  box-sizing: border-box;
+  content: "✓";
+  position: absolute;
+  left: 15px;
+  top: 13px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1;
+  background: var(--gold);
+  color: #181107;
+  font-size: 12px;
+  font-weight: 900;
+  transform: none;
+}
+/* Badge VIP fora do fluxo gerava sobreposição com o subtítulo do card. */
+.ticket-card.vip-card > .recommended {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  transform: none;
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 0 15px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg,#e8c26a,#bd9341);
+  color: #191208;
+  white-space: normal;
+  font-size: .67rem;
+  line-height: 1.3;
+}
+.ticket-card.vip-card::before {
+  background: radial-gradient(circle at top right, rgba(234,182,62,.13), transparent 50%);
+}
+.ticket-card .vip-price {
+  background: rgba(236,195,107,.09);
+  border: 1px solid rgba(236,195,107,.5);
+}
+.ticket-card .vip-price small {color: #edd9ae}
+.ticket-card .vip-price strong {color: #f7d782}
+.ticket-card .start-price strong {color: #f3ead6}
+.btn-vip {
+  background: linear-gradient(135deg,#bd8f32,#e8c26a);
+  color: #140f07;
+  box-shadow: 0 12px 32px rgba(191,145,54,.18);
+}
+.btn-vip:hover {filter: brightness(1.08)}
+/* A barra fixa "CONHECER START E VIP" cobria os cards nesta prévia.
+   Já há CTAs de exploração dentro do hero e da seção final. */
+.floating-buy {display: none}
+body {padding-bottom: 0}
+@media(max-width: 620px) {
+  .ticket-card .benefits li,
+  .ticket-card .benefits.included li,
+  .ticket-card .benefits.vip-benefits li {
+    padding: 12px 12px 12px 49px;
+    font-size: .91rem;
+    line-height: 1.52;
+  }
+  .ticket-card .benefits li::before,
+  .ticket-card .benefits.included li::before,
+  .ticket-card .benefits.vip-benefits li::before {left: 13px; top: 13px}
+}

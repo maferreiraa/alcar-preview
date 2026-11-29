@@ -87,3 +87,16 @@ HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilu
 Experiência imobiliária de apresentação premium, com hero em vídeo automático e looping, vitrine conceitual filtrável, storytelling e menu mobile. Implementada com HTML, CSS e JavaScript, sem integrações comerciais ativas ou imóveis anunciados.
 
 **Prévia:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+
+## Expansão do Case 03 — MVP administrativo e LPs de imóveis
+
+Após a primeira versão, acrescentamos uma demonstração técnica com painel de conteúdo baseado em Sveltia CMS + GitHub, JSON de imóveis e matérias, vitrine e artigos carregados dinamicamente, páginas específicas por imóvel e formulário de interesse demonstrativo com atribuição de origem. Há botão de WhatsApp fixo em todas as páginas (sem número real nesta prévia).
+
+A arquitetura de leads foi documentada em `integracoes/luisa-mvp/Code.gs` como **modelo** para uma planilha de 12 colunas, WhatsApp clicável e alertas independentes por e-mail/Meta Cloud API com registro de status. **Nenhum formulário público está ligado a planilha real e nenhuma notificação está ativa.** O template Meta com quatro campos, permissões Google e homologação de ponta a ponta ainda dependem de configuração posterior.
+
+**URLs:**
+- CMS: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/
+- Exemplo de imóvel: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/imovel/?id=casarao-janelas-verdes
+- Exemplo de matéria: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materia/?id=apartamentos-antigos
+
+**Pendências de QA adicionais:** autenticação em GitHub e salvamento de entrada no CMS, publicação real do JSON, responsividade, imagens, reprodução do hero, formulário demo e teste do Apps Script apenas com dados fictícios. Nenhuma nota PageSpeed está afirmada para a versão expandida.

@@ -31,5 +31,16 @@
     "imagem_upload": "",
     "publicado": true,
     "demonstrativo": true
+  },
+  {
+    "id": "imovel-teste",
+    "titulo": "Casas antigas: por que elas estão conquistando novos olhares?",
+    "categoria": "Arquitetura e Moradia",
+    "publicado": true,
+    "demonstrativo": true,
+    "resumo": "Pisos de madeira, janelas amplas, pé-direito alto e detalhes cheios de personalidade. Descubra por que imóveis antigos continuam encantando quem busca um lar com identidade.",
+    "conteudo": "O charme de uma arquitetura que atravessa gerações\n\nHá casas que impressionam pela modernidade. Outras conquistam justamente pelas histórias que carregam.\n\nUm piso de taco original, uma janela de madeira ou uma varanda que recebe o sol da manhã podem transformar um imóvel em algo muito mais especial do que simplesmente um endereço.\n\nNos últimos anos, o interesse por imóveis com características arquitetônicas marcantes tem chamado atenção para construções de outras épocas.\n\nO valor dos detalhes originais\n\nPortas maciças, ladrilhos hidráulicos, cobogós e ambientes com proporções generosas são elementos que ajudam a contar a história de uma construção.\n\nPreservar essas características não significa abrir mão do conforto contemporâneo. Pelo contrário: uma reforma cuidadosa pode equilibrar soluções modernas com a identidade original do imóvel.\n\nMorar também é criar memórias\n\nEscolher um imóvel vai além de analisar localização, metragem ou quantidade de quartos.\n\nÉ imaginar a rotina naquele espaço, reconhecer suas possibilidades e perceber como ele pode acolher novas histórias.\n\nNa curadoria de Luísa Santana, a proposta é justamente essa: olhar para a arquitetura com sensibilidade e valorizar o que torna cada lugar único.\n\nPorque algumas casas não são apenas encontradas. Elas são reconhecidas.",
+    "imagem_url": "",
+    "imagem_upload": "/alcar-preview/portfolio/luisa/uploads/Alpendre Colonial em Cores Vibrantes.png"
   }
 ]

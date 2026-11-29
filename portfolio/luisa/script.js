@@ -17,18 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   window.addEventListener("resize", () => { if (window.innerWidth > 800) setMenu(false); });
 
-  document.querySelectorAll("[data-filter]").forEach(button => {
-    button.addEventListener("click", () => {
-      const selected = button.dataset.filter;
-      document.querySelectorAll("[data-filter]").forEach(item => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      // Cards are rendered asynchronously by the CMS catalogue.
-      document.querySelectorAll(".property-card[data-category]").forEach(card => {
-        card.hidden = selected !== "todos" && card.dataset.category !== selected;
-      });
-    });
-  });
+  // Os filtros e os controles de carrossel são gerenciados pelo catalogo.js,
+  // que conhece a ordem mais recente e também alimenta as páginas Ver todos.
 });

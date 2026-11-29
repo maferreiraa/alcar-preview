@@ -102,3 +102,14 @@ HTML, CSS, JavaScript, Sveltia CMS, Sveltia CMS Additions em Cloudflare Workers,
 - [ ] QA visual em todos os dispositivos e medições de performance/SEO poderão ser realizados antes de oferecer uma solução comercial como produção.
 
 **Conclusão:** Case 03 fechado como peça de portfólio; a demonstração não deve ser descrita como site imobiliário comercial homologado.
+
+
+## 9. Acesso público ao tour do painel (somente leitura)
+
+- **Prévia interativa:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/visita-painel/
+- A página `visita-painel/` é uma **prévia independente** para visitantes do portfólio, não o Sveltia CMS autenticado.
+- Carrega os arquivos públicos `content/imoveis.json` e `content/materias.json` e mostra **apenas registros com `publicado: true`**. Exibe lista, busca por títulos/categorias, capa e ficha dos campos do CMS, incluindo recomendações de imagem.
+- **Não possui login, token, API privada, ferramentas de edição, upload, save, delete ou publish.** Não concede acesso ao GitHub ou Cloudflare.
+- O painel real `/admin/` permanece restrito a contas autorizadas e inalterado por essa demonstração.
+- O Sveltia CMS Additions admite um perfil oficial **Viewer** para acesso real apenas de leitura, protegido também por token GitHub de leitura. Para concedê-lo a uma agência específica, a administradora precisa criar o usuário na área de Administração do CMS. **Nenhuma conta de visitante com senha compartilhada foi criada ou divulgada.**
+- A apresentação HTML do Case 03 inclui links diretos para a visita, com ressalva de que é uma simulação de navegação e organização dos conteúdos.

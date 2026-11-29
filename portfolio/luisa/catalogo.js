@@ -46,10 +46,10 @@
     if (!photo.src || photo.src === location.href) photo.hidden = true;
     imageWrap.append(photo,el("span","property-index",String(index+1).padStart(2,"0")+" / "+String(total).padStart(2,"0")));
     const body = el("div","property-info");
-    const badge = el("p","property-type",(item.categoria === "apartamento"?"APARTAMENTO":"CASA")+(item.demonstrativo?" · EXEMPLO CONCEITUAL":""));
+    const badge = el("p","property-type",(item.categoria === "apartamento"?"APARTAMENTO":"CASA")+(item.demonstrativo?" · INSPIRAÇÃO":""));
     const title=el("h3",null,item.titulo||"Imóvel");
     const desc=el("p",null,item.resumo||"");
-    const link=el("a","text-button",item.demonstrativo?"Explorar o conceito ↗":"Conhecer imóvel ↗");
+    const link=el("a","text-button","Conhecer o espaço ↗");
     link.href=toPath("imovel",item.id);
     body.append(badge,title,desc,link);
     card.append(imageWrap,body);
@@ -61,7 +61,7 @@
     const badge=el("span",null,String(item.categoria||"Editorial").toUpperCase());
     const title=el("h3",null,item.titulo||"Matéria");
     const excerpt=el("p",null,item.resumo||"");
-    const link=el("a","journal-link",item.demonstrativo?"Ler exemplo editorial ↗":"Ler matéria ↗");
+    const link=el("a","journal-link","Ler matéria ↗");
     link.href=toPath("materia",item.id);
     card.append(badge,title,excerpt,link);
     return card;

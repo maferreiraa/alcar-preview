@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#11212d">
+  <title>Case 02 · Noemiah Alvez — Sua Voz, Seu Poder | MFX Creativee</title>
+  <meta name="description" content="Case técnico da MFX Creativee: redesign responsivo de landing page de campanha para Noemiah Alvez, com comparativo START/VIP e PageSpeed reportado 100 desktop, 97 mobile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    color-scheme:light;
+    --navy:#11212d;--navy-2:#1b3442;--coral:#e0695d;--coral-dark:#b94b42;
+    --cream:#f8f6f2;--white:#fff;--ink:#142630;--muted:#62727d;
+    --line:#dce3e3;--pale:#fff0ec;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.7 "DM Sans",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  a:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:5px}
+  h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;line-height:1.13;letter-spacing:-.05em;margin:0}
+  p{margin:0}
+  .wrap{width:min(1150px,calc(100% - 52px));margin-inline:auto}
+  .top{background:var(--navy);color:var(--white);border-bottom:1px solid rgba(255,255,255,.12)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:76px}
+  .wordmark{font-size:1.24rem;letter-spacing:-.07em;font-weight:800;font-family:Manrope,sans-serif}
+  .wordmark span{color:var(--coral)}
+  .top-actions{display:flex;gap:20px;align-items:center}
+  .top-actions a{font-size:.78rem;font-weight:800;color:#f5e1df}
+  .top-actions a:hover{color:#fff}
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:78px 0 86px}
+  .hero::before{content:"";position:absolute;inset:-120px -260px auto auto;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(224,105,93,.18),transparent 63%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,92px);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:11px;color:var(--coral);font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+  .eyebrow::before{content:"";width:25px;height:2px;background:currentColor}
+  .hero h1{font-size:clamp(2.9rem,5.6vw,5.6rem);margin:24px 0 25px;max-width:660px}
+  .hero h1 em{font-style:normal;color:#f3aa9e}
+  .hero .intro{font-size:1.12rem;line-height:1.7;color:#d7e0e4;max-width:53ch}
+  .tagline{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0}
+  .tagline span{border:1px solid rgba(255,255,255,.22);padding:7px 11px;border-radius:999px;color:#dae3e9;font-size:.77rem;font-weight:700}
+  .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:12px 20px;border-radius:9px;border:1px solid transparent;font-weight:800;font-size:.86rem;transition:transform .18s ease,background .18s ease;line-height:1.3}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:var(--coral);color:#fff}
+  .btn-main:hover{background:var(--coral-dark)}
+  .btn-outline{border-color:rgba(255,255,255,.35);color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.08)}
+  .hero-media{position:relative}
+  .hero-media figure{margin:0;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 30px 85px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.17)}
+  .hero-media figure img{width:100%;height:clamp(420px,51vw,590px);object-fit:cover;object-position:center 15%}
+  .hero-media .corner-label{position:absolute;left:-25px;bottom:28px;padding:12px 16px;background:var(--coral);border-radius:9px;color:#fff;font-weight:800;font-size:.73rem;line-height:1.4;box-shadow:0 16px 35px rgba(0,0,0,.2)}
+  .hero-caption{font-size:.78rem;line-height:1.5;color:#c1d0d7;margin:13px 3px 0}
+  .strip{background:#fff;border-bottom:1px solid var(--line)}
+  .strip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:26px 0}
+  .strip-item{display:flex;flex-direction:column;gap:3px}
+  .strip-item strong{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-dark)}
+  .strip-item span{font-size:.93rem;font-weight:700}
+  .section{padding:88px 0}
+  .section-white{background:var(--white)}
+  .section-navy{background:var(--navy);color:#fff}
+  .section-heading{max-width:850px;margin-bottom:36px}
+  .section h2{font-size:clamp(2rem,4vw,3.7rem);margin:15px 0 19px}
+  .section-heading>p{font-size:1.04rem;color:var(--muted);max-width:72ch}
+  .section-navy .section-heading>p{color:#c5d2db}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,74px);align-items:start}
+  .lead-text{font-size:1.14rem;line-height:1.85;color:#324954;max-width:61ch}
+  .insight{padding:26px 30px;background:var(--pale);border-left:4px solid var(--coral);border-radius:0 13px 13px 0;line-height:1.78;color:#4f4443}
+  .insight strong{display:block;color:var(--navy);margin-bottom:5px}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:29px;min-width:0}
+  .card .count{font-family:Manrope,sans-serif;color:var(--coral);font-size:.76rem;font-weight:800;letter-spacing:.1em}
+  .card h3{font-size:1.35rem;margin:17px 0 11px}
+  .card p{color:var(--muted);font-size:.94rem;line-height:1.75}
+  .journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:34px}
+  .journey-item{border-top:3px solid rgba(224,105,93,.8);padding:20px 10px 18px 0}
+  .journey-item small{font-weight:800;color:#f2a69d;font-size:.73rem}
+  .journey-item h3{font-size:1.06rem;letter-spacing:-.02em;margin:14px 0 8px}
+  .journey-item p{font-size:.83rem;line-height:1.63;color:#c5d2db}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .result{background:#fff;border:1px solid var(--line);padding:30px;border-radius:16px;display:flex;align-items:center;gap:25px}
+  .number{font-family:Manrope,sans-serif;letter-spacing:-.09em;color:var(--coral-dark);font-size:clamp(3.4rem,6vw,5rem);font-weight:800;line-height:1}
+  .result h3{font-size:1.1rem;margin-bottom:5px}
+  .result p{color:var(--muted);font-size:.84rem;line-height:1.5}
+  .disclaimer{font-size:.83rem;line-height:1.7;color:var(--muted);margin-top:18px;max-width:93ch}
+  .tech{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+  .tech span{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);color:#f2f5f7;padding:9px 13px;border-radius:8px;font-size:.83rem;font-weight:750}
+  .note{padding:20px 22px;margin-top:30px;background:rgba(224,105,93,.1);border-left:3px solid var(--coral);border-radius:0 10px 10px 0;color:#d5e1e7;font-size:.9rem}
+  .closing{background:var(--pale);padding:72px 0}
+  .closing .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+  .closing h2{font-size:clamp(2rem,3.7vw,3.3rem);margin:13px 0 15px}
+  .closing p{color:#53646a;max-width:63ch}
+  .closing .btn-main{min-width:225px}
+  footer{background:var(--navy);color:#aebec8;padding:30px 0;font-size:.81rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px}
+  footer strong{color:#fff}
+  @media(max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero h1{max-width:850px}
+    .hero-media{max-width:660px}
+    .hero-media figure img{height:490px}
+    .journey{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .two-col{grid-template-columns:1fr}
+    .closing .wrap{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    .top .wrap{min-height:70px}
+    .top-actions{gap:10px}.top-actions a{font-size:.7rem}
+    .hero{padding:52px 0 65px}
+    .hero h1{font-size:clamp(2.6rem,10vw,3.6rem)}
+    .hero .intro{font-size:1rem}
+    .hero-media figure img{height:380px;object-position:center 12%}
+    .hero-media .corner-label{left:8px;bottom:37px}
+    .strip-grid{grid-template-columns:1fr;gap:14px}
+    .strip-item{padding:7px 0;border-bottom:1px solid var(--line)}
+    .strip-item:last-child{border-bottom:0}
+    .section{padding:60px 0}
+    .cards,.results{grid-template-columns:1fr}
+    .card{padding:23px}
+    .journey{grid-template-columns:1fr 1fr}
+    .result{padding:25px}
+    .closing{padding:60px 0}
+    .buttons{flex-direction:column;align-items:stretch}
+    .btn{width:100%}
+    footer .wrap{flex-direction:column;align-items:flex-start}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="#topo" aria-label="MFX Creativee, início">MFX <span>creativee.</span></a>
+      <nav class="top-actions" aria-label="Navegação entre cases">
+        <a href="alcar.html">Case 01</a>
+        <a href="#resultados">Performance</a>
+      </nav>
+    </div>
+  </header>
+  <main id="topo">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">MFX Creativee / Portfólio white-label / Case 02</span>
+          <h1 id="heroTitle">Uma campanha com presença. <em>Uma página com performance.</em></h1>
+          <p class="intro">Redesign responsivo da experiência <strong>Sua Voz, Seu Poder</strong>, de Noemiah Alvez: da primeira dobra ao comparativo dos ingressos START e VIP.</p>
+          <div class="tagline">
+            <span>Landing page de campanha</span>
+            <span>Imersão presencial · Edição 2026</span>
+            <span>UI + Front-end</span>
+          </div>
+          <div class="buttons">
+            <a class="btn btn-main" href="noemiah/" target="_blank" rel="noopener">Explorar a demonstração</a>
+            <a class="btn btn-outline" href="#solucao">Conhecer a solução</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <figure>
+            <img src="noemiah/assets/Transbordar_767_1_2_1.webp" alt="Fotografia de Noemiah Alvez durante uma palestra, utilizada na prévia de redesign" width="754" height="865" fetchpriority="high" decoding="async">
+          </figure>
+          <div class="corner-label">Case 02 · Campanha / Evento</div>
+          <p class="hero-caption">Imagem da campanha reaproveitada como elemento visual do redesign demonstrativo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap strip-grid">
+        <div class="strip-item"><strong>Projeto</strong><span>Imersão Sua Voz, Seu Poder</span></div>
+        <div class="strip-item"><strong>Público da campanha</strong><span>Empresárias e profissionais liberais</span></div>
+        <div class="strip-item"><strong>Escopo apresentado</strong><span>Desenvolvimento de landing page responsiva</span></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="desafio">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">01 / Contexto</span>
+          <h2>Uma oferta de evento precisa ser tão clara quanto envolvente.</h2>
+        </div>
+        <div class="two-col">
+          <p class="lead-text">A campanha reunia mensagem de autoridade, vídeos, depoimentos e duas modalidades de ingresso. O exercício foi refinar a experiência visual e a hierarquia dessas informações, sem descaracterizar a identidade original do projeto.</p>
+          <aside class="insight"><strong>O papel da MFX na demonstração</strong>Organizar a interface, implementar o comportamento responsivo, dar clareza aos componentes e cuidar da execução técnica. Estratégia comercial, copy definitiva e SEO podem permanecer com a agência parceira.</aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solucao">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">02 / O que foi implementado</span>
+          <h2>Design pensado para uma jornada de campanha.</h2>
+          <p>O refinamento vai além de cores e espaçamento: ele organiza o que as pessoas encontram, leem e comparam em cada etapa da página.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="count">01 / HERO</span><h3>Primeira dobra de impacto</h3><p>Hero fotográfico de largura total no desktop, com texto legível sobre degradê e arte específica para telas menores.</p></article>
+          <article class="card"><span class="count">02 / MODALIDADES</span><h3>START e VIP mais claros</h3><p>Preços históricos apresentados com transparência, benefícios organizados e cards responsivos com destaque para a experiência ampliada.</p></article>
+          <article class="card"><span class="count">03 / PROVA SOCIAL</span><h3>Vídeos sem sobrecarga inicial</h3><p>Depoimentos agrupados, miniaturas organizadas e reprodução carregada quando a visitante decide assistir.</p></article>
+          <article class="card"><span class="count">04 / ACABAMENTO</span><h3>Responsividade e segurança da prévia</h3><p>Correção de sobreposições, estados interativos e isolamento de pagamentos, formulários e rastreamento reais.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-navy">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">03 / Jornada</span>
+          <h2>Uma experiência do primeiro contato à decisão.</h2>
+          <p>O conteúdo da campanha foi organizado para facilitar a navegação e a exploração da proposta.</p>
+        </div>
+        <div class="journey">
+          <div class="journey-item"><small>01</small><h3>Convite</h3><p>Proposta da imersão, público e contexto da edição.</p></div>
+          <div class="journey-item"><small>02</small><h3>Autoridade</h3><p>Mensagem em vídeo e apresentação da mentora.</p></div>
+          <div class="journey-item"><small>03</small><h3>Modalidades</h3><p>START e VIP com valores e benefícios comparáveis.</p></div>
+          <div class="journey-item"><small>04</small><h3>Confiança</h3><p>Relatos, registros da edição, local e dúvidas comuns.</p></div>
+          <div class="journey-item"><small>05</small><h3>Exploração</h3><p>Chamadas para navegar pela campanha histórica.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="resultados">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">04 / Desempenho</span>
+          <h2>Uma implementação que também prioriza velocidade.</h2>
+          <p>Resultados de Performance informados no Google PageSpeed Insights para a prévia.</p>
+        </div>
+        <div class="results">
+          <div class="result">
+            <div class="number">100</div>
+            <div><h3>Desktop</h3><p>Performance · Google PageSpeed Insights</p></div>
+          </div>
+          <div class="result">
+            <div class="number">97</div>
+            <div><h3>Mobile</h3><p>Performance · Google PageSpeed Insights</p></div>
+          </div>
+        </div>
+        <p class="disclaimer">Notas reportadas pela responsável pelo projeto em novembro de 2026; a captura original do relatório não está anexada a este case. As pontuações Lighthouse podem variar conforme dispositivo, ambiente e data. Não representam métricas de conversão nem garantia de velocidade para todos os visitantes.</p>
+      </div>
+    </section>
+
+    <section class="section section-navy">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">05 / Implementação white-label</span>
+          <h2>Uma parceira de execução para a agência.</h2>
+          <p>Um case para demonstrar o desenvolvimento da experiência digital — sem assumir que todos os clientes precisam contratar estratégia, copy, SEO e mídia no mesmo pacote.</p>
+        </div>
+        <div class="tech">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span><span>Layout responsivo</span><span>Vídeos sob demanda</span><span>QA técnico</span>
+        </div>
+        <div class="note"><strong>Ambiente de portfólio:</strong> a edição de 10 e 11 de junho de 2026 terminou. Esta prévia não processa pagamentos, não inscreve visitantes e não dispara rastreamento de campanhas. Trata-se de um redesign demonstrativo; nenhuma relação contratual ou resultado comercial da cliente é afirmado.</div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Conheça o projeto</span>
+          <h2>Veja a implementação em funcionamento.</h2>
+          <p>Explore os detalhes da Noemiah 2.0: hero, conteúdo, cards START/VIP, vídeos e versão mobile. A demonstração está isolada da campanha comercial.</p>
+        </div>
+        <a class="btn btn-main" href="noemiah/" target="_blank" rel="noopener">Abrir Noemiah 2.0</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span><strong>MFX Creativee</strong> · Landing pages e soluções web para agências</span>
+      <span>Case 02 · Estudo de redesign de campanha</span>
+    </div>
+  </footer>
+</body>
+</html>

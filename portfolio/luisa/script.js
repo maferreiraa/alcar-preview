@@ -1,4 +1,4 @@
-/* Luísa Santana — prévia de portfólio. Sem CRM, rastreamento, WhatsApp ou checkout. */
+/* Luísa Santana — navegação, filtros e modais de demonstração. */
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.getElementById("mainNav");
   const menuButton = document.querySelector(".menu-toggle");
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   dialog?.addEventListener("close", () => lastFocus?.focus());
 
   const filterButtons = document.querySelectorAll("[data-filter]");
-  const propertyCards = document.querySelectorAll(".property-card[data-category]");
+  // Cartões são atualizados assincronamente pelo catálogo CMS; consultar no clique.
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
       const selected = button.dataset.filter;
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      propertyCards.forEach(card => {
+      document.querySelectorAll(".property-card[data-category]").forEach(card => {
         card.hidden = selected !== "todos" && card.dataset.category !== selected;
       });
     });

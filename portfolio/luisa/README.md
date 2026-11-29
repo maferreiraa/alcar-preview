@@ -14,7 +14,7 @@ Os textos e a identidade da marca derivam do projeto original; as mudanças são
 - Hero com vídeo original do YouTube em autoplay mudo e looping, em tela cheia, com degradê e imagem estática de contingência.
 - Identidade preservada (verde, terracota, creme; Cormorant Garamond e Manrope).
 - Navegação mobile com botão acessível.
-- Vitrine de três exemplos conceituais, filtros Todos / Casas / Apartamentos.
+- Sliders de imóveis e matérias: 3 cards visíveis no desktop (>800px) e 1 no mobile (até 800px), com setas, gesto de deslizar e navegação por teclado.
 - Diálogos de detalhes, sem preços, contatos ou disponibilidade inventados.
 - Vídeo original preservado no hero, em autoplay mudo e looping; a seção independente de vídeo foi removida para priorizar a primeira dobra.
 - Seção de pautas editoriais — títulos conceituais, não artigos publicados.
@@ -36,13 +36,13 @@ A apresentação do Case 03 segue a identidade MFX Creativee. A landing page usa
 
 ## MVP adicional — Painel + LPs por imóvel
 
-- **Admin Sveltia CMS (GitHub)**: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ . Login com GitHub autorizado a fazer commits; para o MVP é possível usar token pessoal de acesso restrito ao repositório. Login real ainda precisa de teste manual do titular.
+- **Admin Sveltia CMS + Additions (Cloudflare)**: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ . Conta com acesso por usuário/senha própria para editor, publicando por integração GitHub App. O fluxo real de criação de matéria/imóvel já foi exercitado pela responsável; a autenticação e as permissões de produção exigem validação adicional.
 - **Catálogo editável:** `content/imoveis.json` e `content/materias.json`, com criação/edição/exclusão via painel e publicação por commit/deploy.
 - **LP individual:** `imovel/?id=casarao-janelas-verdes`, com conteúdo específico, galeria opcional, CTA e formulário de interesse.
 - **Matéria individual:** `materia/?id=apartamentos-antigos`.
 - **Botão flutuante WhatsApp:** em todo o site e páginas internas; no protótipo mostra explicação, sem abrir contato real. A configuração pública só aceita número autorizado.
 - **Captação:** formulário de nome, WhatsApp, e-mail, consentimento e origem; simula o envio sem armazenar dados. O Apps Script `../../integracoes/luisa-mvp/Code.gs` é um **modelo não implantado**, com proposta de planilha + notificações independentes e status.
-- **Não homologado:** login e gravação do CMS em navegador real, upload de fotos, envio de formulário real, planilha e notificações ao destinatário. O deploy público é de demonstração, não CRM de produção.
+- **Não homologado:** envio de formulário real, planilha de leads e notificações ao destinatário. A interface editorial e o salvamento no GitHub têm registros criados no teste; desempenho e responsividade exigem teste visual de navegador.
 - **Cuidados:** uma conta GitHub com escrita no repositório poderá alterar outros arquivos do mesmo repositório. Para entregar a uma cliente real, isolar o site em repositório próprio e configurar autenticação mais amigável, além de LGPD e anti-spam.
 
 ## Ajuste editorial de apresentação ao público final
@@ -50,3 +50,11 @@ A apresentação do Case 03 segue a identidade MFX Creativee. A landing page usa
 - Renumerada a seção de matérias para 04, sem mexer na sequência das seções restantes.
 - Removidos aviso superior MFX e textos de engenharia/demonstração da interface de leitura; detalhes técnicos ficam na documentação.
 - Adaptados textos de cards, imóveis e matérias para leitura de visitantes, com ressalvas discretas sobre a natureza ilustrativa das propriedades e o formulário sem envio.
+
+## 2026-11-28 — Sliders responsivos e listagens completas
+
+- Em `/portfolio/luisa/`, imóveis e matérias usam sliders horizontais que apresentam **3 cards por vez no desktop** (largura maior que 800px) e **1 por vez no celular** (800px ou menos). Botões de navegação, rolagem por toque e indicadores ajudam a descobrir o conteúdo.
+- As publicações mais recentes aparecem primeiro: o editor Sveltia insere novos itens ao fim dos arrays JSON e o JavaScript inverte a sequência de exibição. A ordem das entradas originais permanece no arquivo; edições não devem alterar sua posição por si só.
+- O conteúdo público é restrito a `publicado === true`, tanto nos sliders quanto nas listagens. Despublicar no painel retira os itens dessas vitrines e suas páginas individuais.
+- Links **VER TODOS** abaixo dos sliders levam a `/portfolio/luisa/imoveis/` e `/portfolio/luisa/materias/`, que exibem **todos** os itens visíveis, com filtro de casas/apartamentos na primeira.
+- Código compartilhado: `catalogo.js` para ambas as visualizações, `carrossel.css` para responsividade; sem plugins de carrossel, sem criar dados duplicados e sem afetar o hero em vídeo.

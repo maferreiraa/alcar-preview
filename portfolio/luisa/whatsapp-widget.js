@@ -16,9 +16,9 @@
       const inner = document.createElement("div");
       inner.className = "wa-info-inner";
       const title = document.createElement("h2");
-      title.textContent = "Canal de WhatsApp em demonstração";
+      title.textContent = "WhatsApp indisponível no momento";
       const copy = document.createElement("p");
-      copy.textContent = "O botão permanece visível nesta prévia. Em uma versão contratada, abriria a conversa com o número autorizado da corretora. Nenhuma mensagem é enviada nesta demonstração.";
+      copy.textContent = "O contato direto por WhatsApp estará disponível em breve. Por enquanto, nenhuma conversa é iniciada por este botão.";
       const close = document.createElement("button");
       close.type = "button";
       close.textContent = "Entendi";

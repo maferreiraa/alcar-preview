@@ -1,0 +1,129 @@
+/* Luísa Santana | Carrosséis do início + páginas "Ver todos".
+   Sem dependências externas. 3 cards no desktop, 1 no mobile. */
+.catalog-carousel{min-width:0}
+.catalog-carousel .carousel-track{
+  --carousel-gap:23px;
+  display:grid;
+  grid-auto-flow:column;
+  grid-template-columns:none;
+  grid-auto-columns:calc((100% - (2 * var(--carousel-gap))) / 3);
+  column-gap:var(--carousel-gap);
+  align-items:stretch;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:0;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.catalog-carousel .carousel-track::-webkit-scrollbar{display:none}
+.catalog-carousel .carousel-track > .property-card,
+.catalog-carousel .carousel-track > .journal-card{
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  min-width:0;
+  height:100%;
+}
+.catalog-carousel .carousel-track:focus-visible{outline:2px solid #d9b97f;outline-offset:6px}
+.catalog-carousel .journal-grid.carousel-track{--carousel-gap:19px}
+.catalog-carousel .journal-grid.carousel-track article{min-width:0}
+.carousel-tools{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:26px;min-height:43px}
+.carousel-tools button{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:transparent;
+  color:inherit;border:1px solid currentColor;font:600 1.25rem/1 var(--sans);
+  cursor:pointer;transition:background .2s ease,color .2s ease,opacity .2s ease;
+}
+.carousel-tools button[hidden],.carousel-tools [hidden]{display:none!important}
+.carousel-tools button:disabled{opacity:.27;cursor:default}
+.carousel-tools button:not(:disabled):hover{background:var(--cream);color:var(--forest)}
+.journal .carousel-tools button:not(:disabled):hover{background:var(--forest);color:#fff}
+.carousel-tools button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.carousel-tools [data-slide-status]{font:800 .73rem var(--sans);letter-spacing:.08em;min-width:90px;text-align:center}
+.catalog-bottom{display:flex;align-items:center;justify-content:center;padding-top:16px}
+.catalog-view-all{
+  display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  padding:12px 4px 10px;color:inherit;text-decoration:none;
+  border-bottom:1px solid currentColor;font:800 .75rem/1.3 var(--sans);
+  letter-spacing:.13em;text-transform:uppercase;
+}
+.catalog-view-all:hover{opacity:.75}
+.catalog-view-all:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.catalog-view-all span{font-size:1.2rem;line-height:1}
+.catalog-empty{grid-column:1/-1;min-width:0;font-size:.95rem;line-height:1.7;padding:34px 8px;color:inherit}
+
+/* Cards editoriais com foto, quando ela tiver sido cadastrada no painel. */
+.journal-grid .journal-card{
+  display:flex;flex-direction:column;justify-content:flex-start;padding:0;
+  min-height:365px;overflow:hidden;
+}
+.journal-cover{width:100%;height:225px;overflow:hidden;background:#d5d0c5;flex:none}
+.journal-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.journal-card:hover .journal-cover img{transform:scale(1.035)}
+.journal-grid .journal-card-body{
+  min-width:0;display:flex;flex-direction:column;flex:1;
+  padding:28px 27px 30px;
+}
+.journal-grid .journal-card-body span{margin-bottom:17px}
+.journal-grid .journal-card-body h3{font-size:clamp(1.85rem,2.4vw,2.4rem);line-height:1.09}
+.journal-grid .journal-card-body p{margin-top:16px;flex:1}
+.journal-grid .journal-card-body .journal-link{
+  display:inline-flex;align-self:flex-start;gap:10px;
+  color:var(--clay);font:800 .77rem/1.4 var(--sans);
+  letter-spacing:.03em;margin-top:23px;padding-bottom:5px;
+  border-bottom:1px solid currentColor;
+}
+.journal-grid .journal-card-body .journal-link:hover{color:var(--forest)}
+
+/* Listagens integrais independentes dos carrosséis da homepage. */
+.catalog-nav{display:flex;gap:27px;align-items:center;justify-content:flex-end}
+.catalog-nav a{font:800 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.catalog-nav a:hover{color:var(--clay)}
+.listing-hero{background:#f4efe6;padding:74px 0 79px;color:var(--forest)}
+.listing-hero h1{font-size:clamp(4.1rem,7.2vw,7.3rem);line-height:.96;letter-spacing:-.04em;max-width:1000px}
+.listing-hero .listing-lead{font-size:1.01rem;line-height:1.9;color:#647669;max-width:750px;margin-top:23px}
+.listing-hero .listing-back{display:inline-flex;margin-top:25px;font-size:.78rem;font-weight:800;color:var(--clay)}
+.catalog-listing{min-height:52vh;padding:73px 0 95px}
+.property-list-page .catalog-listing{background:var(--forest);color:var(--cream)}
+.article-list-page .catalog-listing{background:#fffdf8;color:var(--forest)}
+.catalog-listing-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+.catalog-listing-head h2{font-size:clamp(2.7rem,4vw,4rem)}
+.catalog-listing-head p{font-size:.78rem;color:inherit;opacity:.75}
+.listing-grid{
+  display:grid!important;
+  grid-auto-flow:row!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:23px!important;
+  overflow:visible!important;
+}
+.listing-grid .property-card,.listing-grid .journal-card{min-width:0}
+.listing-grid .journal-card{min-height:380px}
+.catalog-listing .filters{margin-bottom:32px}
+.article-list-page .catalog-listing-head{margin-bottom:37px}
+.catalog-listing .catalog-empty{grid-column:1/-1}
+@media(max-width:1050px){
+  .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .listing-grid .journal-card{min-height:350px}
+}
+@media(max-width:800px){
+  .catalog-carousel .carousel-track{grid-auto-columns:100%;--carousel-gap:17px}
+  .catalog-carousel .journal-grid.carousel-track{--carousel-gap:17px}
+  .carousel-tools{margin-top:22px}
+  .catalog-bottom{padding-top:14px}
+  .catalog-nav{gap:12px}
+  .catalog-nav a{font-size:.64rem}
+  .listing-hero{padding:65px 0}
+}
+@media(max-width:600px){
+  .catalog-carousel .property-image img{height:320px}
+  .catalog-carousel .journal-cover{height:255px}
+  .journal-grid .journal-card-body{padding:25px 23px 28px}
+  .listing-grid{grid-template-columns:1fr!important;gap:18px!important}
+  .listing-hero h1{font-size:clamp(3.6rem,12vw,5rem)}
+  .listing-hero .listing-lead{font-size:.9rem}
+  .catalog-listing{padding:63px 0 80px}
+  .catalog-listing-head{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.journal-cover img,.carousel-tools button{transition:none}}

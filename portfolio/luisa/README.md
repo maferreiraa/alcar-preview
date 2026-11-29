@@ -1,0 +1,35 @@
+# Luísa Santana — Imóveis com História | Prévia de portfólio
+
+**Prévia:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+
+**Case MFX:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa-case.html
+
+**Documentação:** https://github.com/maferreiraa/alcar-preview/blob/main/portfolio/CASE-03-LUISA.md
+
+## Origem e preservação
+Fonte consultada: maferreiraa/luisaimoveis (main). A origem não foi alterada.
+Os textos e a identidade da marca derivam do projeto original; as mudanças são um exercício demonstrativo de UX, design e implementação.
+
+## Implementado
+- Hero editorial amplo com imagem ilustrativa e degradê.
+- Identidade preservada (verde, terracota, creme; Cormorant Garamond e Manrope).
+- Navegação mobile com botão acessível.
+- Vitrine de três exemplos conceituais, filtros Todos / Casas / Apartamentos.
+- Diálogos de detalhes, sem preços, contatos ou disponibilidade inventados.
+- Vídeo original acessível sob demanda em vez de iframe reproduzido automaticamente no hero.
+- Seção de pautas editoriais — títulos conceituais, não artigos publicados.
+- Fim da página com interação demonstrativa, sem formulário ou WhatsApp real.
+- Meta robots noindex,nofollow; nenhum pixel e nenhuma integração que envie dados de leads.
+
+## Verificações realizadas
+- Presença de todos os arquivos HTML, CSS, JS e documentação no GitHub.
+- HTML com um único H1; âncoras internas válidas e IDs únicos.
+- JS sintaticamente válido, filtros e dados das três entradas presentes.
+- CSS com chaves balanceadas e media queries para 1050 / 800 / 600 px.
+- Links comerciais reais ausentes da prévia.
+- Ainda não realizados: teste visual em navegador desktop/mobile, PageSpeed e verificação do carregamento de fotos do Unsplash e vídeo do YouTube.
+
+## Importante para portfólio
+Fotos de banco de imagens são ilustrativas. Não apresentar propriedades ou atendimentos como reais, nem afirmar vínculo comercial com a pessoa/marca referenciada sem validação aplicável. Usar a página como estudo demonstrativo de redesign.
+
+A apresentação do Case 03 segue a identidade MFX Creativee. A landing page usa a identidade própria do conceito Luísa.

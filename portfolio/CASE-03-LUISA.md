@@ -90,7 +90,7 @@ Experiência imobiliária de apresentação premium, com hero em vídeo automát
 
 ## Expansão do Case 03 — MVP administrativo e LPs de imóveis
 
-Após a primeira versão, acrescentamos uma demonstração técnica com painel de conteúdo baseado em Sveltia CMS + GitHub, JSON de imóveis e matérias, vitrine e artigos carregados dinamicamente, páginas específicas por imóvel e formulário de interesse demonstrativo com atribuição de origem. Há botão de WhatsApp fixo em todas as páginas (sem número real nesta prévia).
+Após a primeira versão, acrescentamos uma demonstração técnica com painel de conteúdo baseado em Sveltia CMS + GitHub, JSON de imóveis e matérias, vitrine e artigos carregados dinamicamente, páginas específicas por imóvel e formulário de interesse demonstrativo com atribuição de origem. Há botão de WhatsApp fixo com destino comercial MFX informado pela responsável, separado do formulário demonstrativo ainda inativo.
 
 A arquitetura de leads foi documentada em `integracoes/luisa-mvp/Code.gs` como **modelo** para uma planilha de 12 colunas, WhatsApp clicável e alertas independentes por e-mail/Meta Cloud API com registro de status. **Nenhum formulário público está ligado a planilha real e nenhuma notificação está ativa.** O template Meta com quatro campos, permissões Google e homologação de ponta a ponta ainda dependem de configuração posterior.
 
@@ -99,8 +99,12 @@ A arquitetura de leads foi documentada em `integracoes/luisa-mvp/Code.gs` como *
 - Exemplo de imóvel: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/imovel/?id=casarao-janelas-verdes
 - Exemplo de matéria: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materia/?id=apartamentos-antigos
 
-**Pendências de QA adicionais:** autenticação em GitHub e salvamento de entrada no CMS, publicação real do JSON, responsividade, imagens, reprodução do hero, formulário demo e teste do Apps Script apenas com dados fictícios. Nenhuma nota PageSpeed está afirmada para a versão expandida.
+**Pendências de QA adicionais:** testes visuais e de acessibilidade em desktop/mobile, desempenho, reprodução do hero, formulário demo e teste do Apps Script apenas com dados fictícios. A responsável já criou registros de matéria e imóvel e confirmou a publicação no GitHub Pages. Nenhuma nota PageSpeed está afirmada para a versão expandida.
 
 ## Ajuste de apresentação ao visitante
 
 A página principal foi refinada para parecer uma experiência editorial imobiliária direcionada ao público final, não um relatório de implementação. Removidas as seções numeradas 04 (filme independente) e 06 (contato explicativo). A seção de matérias foi renumerada para 04 e a sequência restante foi preservada. O vídeo principal no hero, a vitrine, as LPs individuais e o WhatsApp flutuante continuam. As informações necessárias para esclarecer a natureza ilustrativa dos imóveis e o estado inativo da captação permanecem discretas no site.
+
+## Slider de publicações e ver todos
+
+Foi implementada apresentação cronológica inversa (novos registros do CMS primeiro) em ambas as vitrines, com slider de 3 cards no desktop e 1 no mobile, navegação manual, seção VER TODOS e páginas completas de imóveis e matérias. Somente registros marcados `publicado: true` são exibidos. A ordenação usa a posição no JSON (o CMS insere novos ao final) e não inventa datas de publicação.

@@ -130,6 +130,11 @@
     .showcase-body h3{font:500 2rem/1 var(--serif);margin:13px 0}
     .showcase-body p{font-size:.84rem;line-height:1.9;color:#61747c;flex:1}
     .showcase-body .open{display:inline-flex;gap:14px;align-items:center;align-self:flex-start;font-size:.74rem;font-weight:800;color:#c16455;margin-top:26px;border-bottom:1px solid currentColor;padding-bottom:5px}
+    .visitor-callout{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 30px;background:#e8f1e9;border:1px solid #c9ded0}
+    .visitor-callout strong{display:block;color:#26523b;font-size:.85rem;font-weight:800}
+    .visitor-callout p{font-size:.78rem;line-height:1.9;color:#4d6657;max-width:725px;margin-top:6px}
+    .visitor-callout .btn{white-space:nowrap}
+    @media(max-width:720px){.visitor-callout{flex-direction:column;align-items:stretch;padding:23px 21px}.visitor-callout .btn{width:100%}}
     .ai-section{background:#f2e7de;position:relative;overflow:hidden}
     .ai-section::after{content:"✳";position:absolute;right:-60px;top:-120px;font:400 38rem/1 var(--serif);color:rgba(224,105,93,.055);pointer-events:none}
     .ai-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:clamp(40px,7vw,110px);position:relative;z-index:1}
@@ -195,7 +200,7 @@
           <p class="hero-small">Luísa Santana — Imóveis com História. Conceito de demonstração para mostrar às agências como a MFX transforma uma identidade em uma experiência digital gerenciável.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="luisa/" target="_blank" rel="noopener">Explorar o site <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="#entrega">Conhecer a solução ↓</a>
+            <a class="btn btn-outline" href="luisa/visita-painel/" target="_blank" rel="noopener">Conhecer painel · Leitor ↗</a>
           </div>
         </div>
         <div class="case-visual">
@@ -246,7 +251,7 @@
           <article class="feature"><small>02 / EXPLORAÇÃO</small><h3>Vitrines que se renovam</h3><p>Sliders de imóveis e matérias: três cards por vez no desktop, um no celular, com as publicações novas primeiro e links “Ver todos”.</p><span class="feature-end">Implementado no site</span></article>
           <article class="feature"><small>03 / CONVERSÃO</small><h3>Uma LP por imóvel</h3><p>Páginas individuais com fotos, narrativa, atributos e formulário de interesse. A estrutura de captação existe; o envio real ainda não foi ativado.</p><span class="feature-end">Página funcional · envio simulado</span></article>
           <article class="feature"><small>04 / CONTEÚDO</small><h3>Matérias completas</h3><p>O blog tem páginas próprias e conteúdo editável, com títulos, imagens, resumos e textos alinhados ao tom editorial do projeto.</p><span class="feature-end">Editável pelo CMS</span></article>
-          <article class="feature"><small>05 / AUTONOMIA</small><h3>Painel com login e senha</h3><p>Interface simplificada para criar, editar, ocultar e publicar imóveis ou matérias, com autenticação própria apoiada no serviço de CMS e GitHub.</p><span class="feature-end">MVP operacional</span></article>
+          <article class="feature"><small>05 / AUTONOMIA</small><h3>Painel com login e senha</h3><p>Interface para criar, editar, ocultar e publicar conteúdo, com autenticação pelo CMS. O portfólio oferece também um tour público separado, apenas de leitura.</p><span class="feature-end">CMS real + tour demonstrativo</span></article>
           <article class="feature"><small>06 / ATENDIMENTO</small><h3>Contato sempre à vista</h3><p>Botão de WhatsApp discreto e fixo, com mensagem pré-preenchida. Na demonstração, o destino é um contato comercial da MFX.</p><span class="feature-end">Configurado</span></article>
         </div>
       </div>
@@ -293,10 +298,16 @@
             <div class="showcase-visual"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=900&auto=format&fit=crop" alt="Composição residencial editorial ilustrativa" loading="lazy"><span>05 / ARTIGO</span></div>
             <div class="showcase-body"><small>Exemplo de conteúdo criado</small><h3>Uma matéria completa</h3><p>Uma leitura sobre casas antigas que demonstra como a voz editorial pode se manter consistente.</p><span class="open">Ler exemplo ↗</span></div>
           </a>
-          <a class="showcase" href="luisa/admin/" target="_blank" rel="noopener">
-            <div class="showcase-visual cms"><div class="cms-preview" aria-hidden="true"><b>LUÍSA · CONTEÚDOS</b><i></i><i></i><i></i></div><span>06 / CMS</span></div>
-            <div class="showcase-body"><small>Área restrita</small><h3>Painel de edição</h3><p>Imóveis e matérias em um ambiente com login, campos de publicação e uploads. Acesso autorizado necessário.</p><span class="open">Abrir login ↗</span></div>
+          <a class="showcase" href="luisa/visita-painel/" target="_blank" rel="noopener">
+            <div class="showcase-visual cms"><div class="cms-preview" aria-hidden="true"><b>LUÍSA · CONTEÚDOS</b><i></i><i></i><i></i></div><span>06 / VISITA AO CMS</span></div>
+            <div class="showcase-body"><small>Tour público · somente leitura</small><h3>Conheça o painel</h3><p>Explore a organização de imóveis e matérias, pesquise entradas e consulte os campos em uma prévia navegável, sem login nem possibilidade de alteração.</p><span class="open">Entrar como visitante ↗</span></div>
           </a>
+        </div>
+        <div class="visitor-callout" role="note">
+          <div><strong>Como é trabalhar com esse painel?</strong>
+            <p>Abra a visita interativa para conhecer os campos e os conteúdos publicados. É uma demonstração separada do CMS autenticado; o painel real continua restrito e pode conceder contas com perfil Viewer para pessoas autorizadas.</p>
+          </div>
+          <a class="btn btn-navy" href="luisa/visita-painel/" target="_blank" rel="noopener">Visitar painel · Leitor ↗</a>
         </div>
       </div>
     </section>
@@ -341,6 +352,7 @@
               <li>Sliders de 3/1 cards, filtros, “Ver todos” e ordem de publicação.</li>
               <li>LP individual por imóvel e páginas de matérias.</li>
               <li>Painel Sveltia CMS com autenticação via Additions/Cloudflare.</li>
+              <li>Prévia pública independente do painel em modo de consulta, sem login nem ações de escrita.</li>
               <li>Upload e publicação de conteúdo no repositório.</li>
               <li>Botão flutuante de WhatsApp com mensagem configurada.</li>
             </ul>

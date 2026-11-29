@@ -20,7 +20,7 @@ Os recursos visuais são carregados do domínio público já usado na campanha o
 - Revisar visual da prévia em navegadores reais (desktop e celular), imagens, foco de teclado, contraste e vídeos.
 - Validar direitos/autorizações das fotos, marca, depoimentos e textos antes de divulgação externa do case.
 - Verificar exatidão de preços e benefícios junto ao histórico aprovado pela contratante.
-- Redigir apresentação específica da MFX para o case.
+- [x] Apresentação específica da MFX criada em `../noemiah-case.html`, com identidade base azul-escuro e coral.
 - Decidir se a apresentação final será apenas case histórico ou página de evento para nova edição (nunca inventar datas/preços).
 
 ## Correção de caminhos de imagens
@@ -43,3 +43,10 @@ Os recursos visuais são carregados do domínio público já usado na campanha o
 
 ### Próxima validação
 Abrir a prévia publicada em desktop (1366px e widescreen) e celular (390px), verificando crop da fotografia, leitura do texto sobre o degradê, ordem dos cards, foco de teclado, abertura do modal de teste, carregamento dos vídeos e contraste. Checagens estáticas passaram; ainda falta inspeção visual real.
+
+## Case 02 finalizado para revisão
+- Página de apresentação MFX: https://maferreiraa.github.io/alcar-preview/portfolio/noemiah-case.html
+- Documentação de case: https://github.com/maferreiraa/alcar-preview/blob/main/portfolio/CASE-02-NOEMIAH.md
+- Desempenho PageSpeed informado pela responsável pelo teste: 100 desktop e 97 mobile (nov/2026). Guardar screenshots para comprovação futura.
+- Pendências para divulgação externa: revisão visual do case e autorização de uso de fotos, marca e depoimentos quando aplicável.
+- A landing page aprovada não foi alterada para montar este case.

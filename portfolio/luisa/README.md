@@ -33,3 +33,14 @@ Os textos e a identidade da marca derivam do projeto original; as mudanças são
 Fotos de banco de imagens são ilustrativas. Não apresentar propriedades ou atendimentos como reais, nem afirmar vínculo comercial com a pessoa/marca referenciada sem validação aplicável. Usar a página como estudo demonstrativo de redesign.
 
 A apresentação do Case 03 segue a identidade MFX Creativee. A landing page usa a identidade própria do conceito Luísa.
+
+## MVP adicional — Painel + LPs por imóvel
+
+- **Admin Sveltia CMS (GitHub)**: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ . Login com GitHub autorizado a fazer commits; para o MVP é possível usar token pessoal de acesso restrito ao repositório. Login real ainda precisa de teste manual do titular.
+- **Catálogo editável:** `content/imoveis.json` e `content/materias.json`, com criação/edição/exclusão via painel e publicação por commit/deploy.
+- **LP individual:** `imovel/?id=casarao-janelas-verdes`, com conteúdo específico, galeria opcional, CTA e formulário de interesse.
+- **Matéria individual:** `materia/?id=apartamentos-antigos`.
+- **Botão flutuante WhatsApp:** em todo o site e páginas internas; no protótipo mostra explicação, sem abrir contato real. A configuração pública só aceita número autorizado.
+- **Captação:** formulário de nome, WhatsApp, e-mail, consentimento e origem; simula o envio sem armazenar dados. O Apps Script `../../integracoes/luisa-mvp/Code.gs` é um **modelo não implantado**, com proposta de planilha + notificações independentes e status.
+- **Não homologado:** login e gravação do CMS em navegador real, upload de fotos, envio de formulário real, planilha e notificações ao destinatário. O deploy público é de demonstração, não CRM de produção.
+- **Cuidados:** uma conta GitHub com escrita no repositório poderá alterar outros arquivos do mesmo repositório. Para entregar a uma cliente real, isolar o site em repositório próprio e configurar autenticação mais amigável, além de LGPD e anti-spam.

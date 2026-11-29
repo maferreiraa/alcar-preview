@@ -15,8 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=hero-video-2">
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -40,8 +39,16 @@
 
   <main id="conteudo">
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Fachada de casa contemporânea com arquitetura marcante, imagem ilustrativa" width="1600" height="1067" fetchpriority="high" decoding="async">
+      <div class="hero-video" aria-hidden="true">
+        <img class="hero-video-fallback" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <iframe
+          src="https://www.youtube.com/embed/E4J2n8fXfrc?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=E4J2n8fXfrc&amp;controls=0&amp;showinfo=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0"
+          title="Vídeo de fundo: Luísa Santana — Imóveis com História"
+          loading="eager"
+          tabindex="-1"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
       </div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
@@ -147,8 +154,8 @@
         <div class="film-text">
           <p class="overline">04 / A experiência em movimento</p>
           <h2 id="filmTitle">Antes de uma visita, uma sensação.</h2>
-          <p>Um filme pode revelar o ritmo, a luz e a atmosfera de um espaço. Aqui, o vídeo utilizado na versão original fica disponível para reprodução sob demanda — sem carregar um player pesado ao abrir a página.</p>
-          <p class="small-note">Vídeo de referência da versão original. Não é apresentado como tour de um dos imóveis fictícios desta vitrine.</p>
+          <p>O filme da abertura aparece em looping no hero, sem som. Aqui ele também pode ser assistido com controles e áudio, quando a visitante escolher reproduzir.</p>
+          <p class="small-note">O filme é uma referência da página original. Não representa um tour de um imóvel fictício desta vitrine.</p>
           <a href="https://www.youtube.com/watch?v=E4J2n8fXfrc" target="_blank" rel="noopener noreferrer" class="inline-link">Abrir o vídeo no YouTube <span aria-hidden="true">↗</span></a>
         </div>
         <div class="film-player" id="filmPlayer">

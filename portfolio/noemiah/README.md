@@ -29,3 +29,17 @@ Os recursos visuais são carregados do domínio público já usado na campanha o
 - HTML e CSS usam caminhos relativos locais. A prévia não depende mais do domínio `noemiahalvez.com` para carregar hero, foto da mentora, local, logo ou fundo.
 - A imagem de compartilhamento social passou a usar a cópia da capa na prévia.
 - Confirmação de presença dos arquivos no GitHub concluída. A renderização final ainda depende da publicação do GitHub Pages e da verificação no navegador.
+
+## V2 — Hero de imagem inteira e otimizações de conversão (28/11/2026)
+
+- Desktop: hero fotográfico em **largura total**, com foto existente da Noemiah palestrando, degradê escuro e copy HTML sobre a imagem (sem divisão de colunas).
+- Mobile/tablet até 900px: preserva arte principal original como banner, com conteúdo acessível logo abaixo.
+- Headline refeita para reforçar a promessa de voz e autoridade sem fingir que o evento permanece aberto.
+- Cards START e VIP reordenados visual e semanticamente, preços estáticos com legenda histórica, descrição de benefícios e botões apenas demonstrativos.
+- Depoimentos em vídeo com títulos e legendas consistentes, sem criar declarações ou resultados não comprovados.
+- CTA final remete a explorar o case (seções START/VIP e vídeo), sem links de checkout.
+- FAQ sinalizada como conteúdo histórico; aviso sobre miniaturas externas do YouTube adicionado.
+- Originais `maferreiraa/suavozseupoder` e `maferreiraa/noemiahalves` **não foram alterados**.
+
+### Próxima validação
+Abrir a prévia publicada em desktop (1366px e widescreen) e celular (390px), verificando crop da fotografia, leitura do texto sobre o degradê, ordem dos cards, foco de teclado, abertura do modal de teste, carregamento dos vídeos e contraste. Checagens estáticas passaram; ainda falta inspeção visual real.

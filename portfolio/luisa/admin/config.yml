@@ -1,0 +1,68 @@
+# Sveltia CMS - MVP demonstrativo MFX Creativee / Luísa
+# Autenticação real pelo GitHub: entrar com token de acesso restrito ao repositório.
+# Futuro: configurar OAuth para editoras sem experiência no GitHub.
+backend:
+  name: github
+  repo: maferreiraa/alcar-preview
+  branch: main
+
+site_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+display_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+logo_url: ""
+media_folder: portfolio/luisa/uploads
+public_folder: /alcar-preview/portfolio/luisa/uploads
+
+collections:
+  - name: imoveis
+    label: Imóveis da vitrine
+    label_singular: Imóvel
+    file: portfolio/luisa/content/imoveis.json
+    identifier_field: titulo
+    summary: "{{titulo}} · {{categoria}}"
+    fields:
+      - name: id
+        label: Identificador na URL
+        hint: Letras minúsculas, números e hífens; não mude após compartilhar um link.
+        pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use letras minúsculas, números e hífens."]
+      - { name: titulo, label: Nome do imóvel }
+      - name: categoria
+        label: Categoria
+        widget: select
+        options:
+          - { label: Casa, value: casa }
+          - { label: Apartamento, value: apartamento }
+      - { name: publicado, label: Exibir no site, widget: boolean, default: true }
+      - { name: demonstrativo, label: É um exemplo fictício?, widget: boolean, default: true, hint: Desmarcar apenas com dados reais e autorização do proprietário. }
+      - { name: resumo, label: Texto curto do card, widget: text }
+      - { name: descricao, label: Descrição completa da LP do imóvel, widget: text }
+      - { name: localizacao, label: Cidade / bairro, required: false }
+      - { name: area, label: Área (texto), required: false }
+      - { name: quartos, label: Quartos (texto), required: false }
+      - { name: vagas, label: Vagas (texto), required: false }
+      - { name: preco, label: Preço (texto), required: false }
+      - { name: imagem_url, label: URL de imagem ilustrativa externa, required: false, hint: Para o MVP; prefira o upload abaixo em projetos reais. }
+      - { name: imagem_upload, label: Foto de capa (upload), widget: image, required: false }
+      - name: galeria
+        label: Galeria de fotos adicionais
+        widget: list
+        required: false
+        field: { name: imagem, label: Foto, widget: image }
+
+  - name: materias
+    label: Notícias e matérias
+    label_singular: Matéria
+    file: portfolio/luisa/content/materias.json
+    identifier_field: titulo
+    summary: "{{titulo}} · {{categoria}}"
+    fields:
+      - name: id
+        label: Identificador na URL
+        pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use letras minúsculas, números e hífens."]
+      - { name: titulo, label: Título }
+      - { name: categoria, label: Categoria }
+      - { name: publicado, label: Publicar no site, widget: boolean, default: true }
+      - { name: demonstrativo, label: Exemplo de conteúdo?, widget: boolean, default: true }
+      - { name: resumo, label: Resumo, widget: text }
+      - { name: conteudo, label: Texto da matéria (separe parágrafos com linhas vazias), widget: text }
+      - { name: imagem_url, label: URL de imagem externa, required: false }
+      - { name: imagem_upload, label: Imagem de capa (upload), widget: image, required: false }

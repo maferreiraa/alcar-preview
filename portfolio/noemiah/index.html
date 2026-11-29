@@ -32,7 +32,7 @@
 
 
   <link rel="preload" as="image" href="CAPA_noemiah_1.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=hero-full-2">
 </head>
 <body>
   <div class="urgency-bar demo-ribbon" role="status" aria-label="Status desta prévia">
@@ -46,25 +46,27 @@
   </div>
 
   <main id="topo">
-    <section class="hero">
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
-        <img src="CAPA_noemiah_1.webp" class="hero-main-img" alt="Sua Voz, Seu Poder com Noemiah Alvez" width="1451" height="1084" fetchpriority="high" decoding="async">
+        <picture>
+          <source media="(max-width: 900px)" srcset="CAPA_noemiah_1.webp">
+          <img src="assets/Transbordar_767_1_2_1.webp" class="hero-main-img" alt="Noemiah Alvez no palco; arte Sua Voz, Seu Poder no celular" width="754" height="865" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-
-             
       <div class="container hero-content">
-        <div class="hero-kicker">CAMPANHA DE IMERSÃO PRESENCIAL · EDIÇÃO 2026</div>
-        <h1>Empresárias e profissionais liberais:</h1>
-        <p class="hero-description">Descubra como transformar o seu saber em autoridade máxima, voz de poder e posicionamento magnético. Saia com um plano de ação para construir um negócio digital lucrativo.</p>
-        <div class="event-pills" aria-label="Informações do evento">
-          <span>📅 10 e 11 de junho de 2026</span>
-          <span>📍 São Paulo - SP</span>
-          <span>🎙️ Com Noemiah Alvez</span>
+        <div class="hero-kicker">SUA VOZ, SEU PODER · IMERSÃO PRESENCIAL · EDIÇÃO 2026</div>
+        <h1 id="heroTitle">Seu conhecimento tem valor. <span>Sua voz também.</span></h1>
+        <p class="hero-description">Uma experiência criada para empresárias e profissionais liberais que desejam transformar conhecimento em autoridade, presença e posicionamento.</p>
+        <div class="event-pills" aria-label="Informações da edição de 2026">
+          <span>10 e 11 de junho de 2026</span>
+          <span>São Paulo · SP</span>
+          <span>Com Noemiah Alvez</span>
         </div>
         <div class="hero-actions">
-          <a href="#ingressos" class="btn btn-vip">Quero escolher meu ingresso</a>
-          <a href="#vsl" class="btn btn-ghost">Assistir mensagem da Noemiah</a>
+          <a href="#ingressos" class="btn btn-vip">Conhecer os ingressos da edição</a>
+          <a href="#vsl" class="btn btn-ghost">Ver a mensagem da mentora</a>
         </div>
+        <p class="hero-footnote">Campanha encerrada · Valores e benefícios exibidos apenas para portfólio.</p>
       </div>
     </section>
 
@@ -122,68 +124,55 @@
     <section class="section tickets" id="ingressos">
       <div class="container">
         <div class="center-text narrow">
-          <span class="eyebrow center">Escolha a sua experiência</span>
-          <h2>Dois ingressos. Uma decisão: parar de adiar a sua voz.</h2>
-          <p class="lead">O ingresso Start garante sua entrada nos dois dias. O VIP é para quem quer sentar mais perto, rever tudo depois e ter um próximo passo guiado com a Noemiah.</p>
+          <span class="eyebrow center">Os formatos da imersão de 2026</span>
+          <h2>Duas experiências. Uma proposta de transformação.</h2>
+          <p class="lead">O START oferecia acesso aos dois dias presenciais. O VIP reunia os benefícios do START e uma experiência ampliada, com assento privilegiado, gravações e direcionamento pós-evento.</p>
         </div>
 
         <p class="historical-note">Arquivo demonstrativo da edição de junho de 2026: valores e benefícios apresentados apenas para portfólio. Sem vendas ou inscrições nesta prévia.</p>
-        <div class="ticket-grid" aria-label="Comparativo dos ingressos Start e VIP">
-
-          <article class="ticket-card vip-card">
-            <span class="recommended">Experiência em destaque</span>
-            <div class="ticket-head">
-              <span class="ticket-label">Experiência completa</span>
-              <h3>VIP</h3>
-              <p class="ticket-desc">Para viver a imersão mais de perto, com assento privilegiado, gravações e encontro de uma hora de direcionamento com Noemiah Alvez.</p>
-            </div>
-
-            <button type="button" data-preview-action class="price-block vip-price price-button" data-ticket="VIP" data-value="97.00" aria-label="Explorar experiência VIP,00">
-              <small>por apenas</small>
-              <strong>R$ 97,00</strong>
-              <span class="installments">ou 12x R$ 10,03</span>
-            </button>
-
-            <div class="vip-bonus">✨ Tudo do ingresso START +</div>
-
-            <ul class="benefits vip-benefits">
-              <li>Lugares reservados e privilegiados nas primeiras fileiras</li>
-              <li>Acesso vitalício às gravações do evento para rever quando quiser</li>
-              <li>1h de alinhamento com Noemiah Alvez via Zoom pós-evento</li>
-              <li>Acesso ao Grupo VIP de Networking no WhatsApp</li>
-            </ul>
-
-            <button type="button" data-preview-action class="btn btn-vip full" data-ticket="VIP" data-value="97.00">Explorar experiência VIP</button>
-          </article>
+        <div class="ticket-grid" aria-label="Comparativo histórico dos ingressos START e VIP">
           <article class="ticket-card start-card">
             <div class="ticket-head">
-              <span class="ticket-label">Ingresso de entrada</span>
+              <span class="ticket-label">Acesso à imersão</span>
               <h3>START</h3>
-              <p class="ticket-desc">Para participar da imersão presencial com investimento acessível e estar no ambiente certo.</p>
+              <p class="ticket-desc">Para participar dos dois dias presenciais e acompanhar as informações oficiais da edição.</p>
             </div>
-
-            <button type="button" data-preview-action class="price-block start-price price-button" data-ticket="Start" data-value="27.90" aria-label="Explorar ingresso START por R$ 27,90">
-              <small>por apenas</small>
+            <div class="price-block start-price" aria-label="Valor histórico do ingresso START: R$ 27,90">
+              <small>Valor da edição 2026</small>
               <strong>R$ 27,90</strong>
-              <span class="installments">ou 6x R$ 5,24</span>
-            </button>
-
-            <ul class="benefits included">
-              <li>Acesso aos 2 dias de evento em São Paulo</li>
-              <li>Comunidade de avisos no WhatsApp</li>
-            </ul>
-
-            <div class="loss-box">
-              <p>Você entra no evento, mas fica sem estes privilégios:</p>
-              <ul class="benefits missed">
-                <li>Lugares reservados nas primeiras fileiras</li>
-                <li>Acesso vitalício às gravações do evento</li>
-                <li>1h de direcionamento com Noemiah via Zoom</li>
-                <li>Grupo VIP de Networking no WhatsApp</li>
-              </ul>
             </div>
-
-            <button type="button" data-preview-action class="btn btn-start-subtle full" data-ticket="Start" data-value="27.90">Explorar ingresso START</button>
+            <p class="benefits-label">O que estava incluído</p>
+            <ul class="benefits included">
+              <li>Acesso aos dois dias presenciais em São Paulo</li>
+              <li>Comunidade de avisos do evento no WhatsApp</li>
+            </ul>
+            <div class="card-bottom">
+              <button type="button" data-preview-action class="btn btn-start-subtle full" data-ticket="START" data-value="27.90">Ver detalhes do START</button>
+              <small class="card-note">Somente demonstração · sem venda de ingressos</small>
+            </div>
+          </article>
+          <article class="ticket-card vip-card">
+            <span class="recommended">Experiência ampliada</span>
+            <div class="ticket-head">
+              <span class="ticket-label">Todos os benefícios do START +</span>
+              <h3>VIP</h3>
+              <p class="ticket-desc">Para viver a imersão mais de perto e continuar o aprendizado após o encontro.</p>
+            </div>
+            <div class="price-block vip-price" aria-label="Valor histórico do ingresso VIP: R$ 97,00">
+              <small>Valor da edição 2026</small>
+              <strong>R$ 97,00</strong>
+            </div>
+            <p class="benefits-label">Benefícios adicionais do VIP</p>
+            <ul class="benefits vip-benefits">
+              <li>Lugares reservados nas primeiras fileiras</li>
+              <li>Acesso vitalício às gravações do evento</li>
+              <li>1h de alinhamento com Noemiah via Zoom após o evento</li>
+              <li>Grupo VIP de networking no WhatsApp</li>
+            </ul>
+            <div class="card-bottom">
+              <button type="button" data-preview-action class="btn btn-vip full" data-ticket="VIP" data-value="97.00">Ver detalhes do VIP</button>
+              <small class="card-note">Somente demonstração · sem venda de ingressos</small>
+            </div>
           </article>
         </div>
 
@@ -196,8 +185,8 @@
     <section class="section comparison-section">
       <div class="container">
         <div class="center-text narrow">
-          <span class="eyebrow center">Compare antes de decidir</span>
-          <h2>O que você recebe em cada ingresso?</h2>
+          <span class="eyebrow center">Comparativo da edição</span>
+          <h2>O que cada ingresso oferecia?</h2>
         </div>
         <div class="comparison-table" role="table" aria-label="Comparativo dos ingressos">
           <div class="row head"><div>Benefício</div><div>VIP</div><div>Start</div></div>
@@ -216,23 +205,23 @@
     <section class="section" id="depoimentos">
       <div class="container">
         <div class="center-text narrow">
-          <span class="eyebrow center">Prova Social & Autoridade Visual</span>
-          <h2>A transformação em depoimentos</h2>
-          <p class="lead">Assista ao impacto real na vida de mulheres que decidiram governar através da voz.</p>
+          <span class="eyebrow center">Vozes da experiência</span>
+          <h2>Depoimentos em vídeo</h2>
+          <p class="lead">Conheça relatos em vídeo presentes na campanha original. Nesta prévia, os vídeos são apresentados sem atribuir frases ou resultados não verificados.</p>
         </div>
         <div class="video-grid">
           <article class="video-card"><div class="video-wrap"><button class="youtube-lazy" type="button" data-youtube-id="nT65QCQcfAA" aria-label="Reproduzir vídeo: Depoimento 1">
               <img src="https://i.ytimg.com/vi/nT65QCQcfAA/hqdefault.jpg" alt="Depoimento 1" loading="lazy" decoding="async">
               <span class="play-button" aria-hidden="true">▶</span>
-            </button></div><h3>Depoimento 1</h3></article>
+            </button></div><h3>Relato em vídeo 01</h3><p class="video-card-caption">Assista ao depoimento da campanha</p></article>
           <article class="video-card"><div class="video-wrap"><button class="youtube-lazy" type="button" data-youtube-id="sK7xMJi6oog" aria-label="Reproduzir vídeo: Depoimento 2">
               <img src="https://i.ytimg.com/vi/sK7xMJi6oog/hqdefault.jpg" alt="Depoimento 2" loading="lazy" decoding="async">
               <span class="play-button" aria-hidden="true">▶</span>
-            </button></div><h3>Depoimento 2</h3></article>
+            </button></div><h3>Relato em vídeo 02</h3><p class="video-card-caption">Assista ao depoimento da campanha</p></article>
           <article class="video-card"><div class="video-wrap"><button class="youtube-lazy" type="button" data-youtube-id="jvb_aAZJ7mg" aria-label="Reproduzir vídeo: Depoimento 3">
               <img src="https://i.ytimg.com/vi/jvb_aAZJ7mg/hqdefault.jpg" alt="Depoimento 3" loading="lazy" decoding="async">
               <span class="play-button" aria-hidden="true">▶</span>
-            </button></div><h3>Depoimento 3</h3></article>
+            </button></div><h3>Relato em vídeo 03</h3><p class="video-card-caption">Assista ao depoimento da campanha</p></article>
         </div>
       </div>
     </section>
@@ -265,7 +254,7 @@
         <div class="location-photo"><img src="assets/Ponte-estaiada-2.webp" alt="São Paulo" width="549" height="368" loading="lazy" decoding="async"></div>
         <div class="location-info">
           <span class="eyebrow">Informações Logísticas</span>
-          <h2>Quando e Onde?</h2>
+          <h2>Quando e onde aconteceu?</h2>
           <p class="lead">Programe-se para os dois dias que podem mudar o rumo da sua comunicação e do seu negócio.</p>
           <div class="schedule-grid">
             <div class="info-card"><h3>Quarta-feira (10/06)</h3><p>Credenciamento às 08h30<br>Evento: 09h00 às 18h00</p></div>
@@ -287,7 +276,7 @@
       <div class="container narrow">
         <div class="center-text">
           <span class="eyebrow center">Dúvidas frequentes</span>
-          <h2>Por que o investimento é tão acessível?</h2>
+          <h2>Entenda a proposta da edição de 2026</h2>
         </div>
         <div class="faq-list">
           <details open><summary>E se eu nunca palestrei na vida?</summary><p>Então essa imersão foi feita especialmente para você. O objetivo não é formar “palestrantes profissionais”, mas destravar mulheres que possuem conhecimento, experiência e valor — mas ainda não sabem como transformar isso em comunicação forte, posicionamento e autoridade. Você vai aprender desde os fundamentos até estratégias práticas para começar mesmo sem experiência.</p></details>
@@ -309,14 +298,15 @@
 
     <div class="section-divider"></div>
 
-    <section class="section final-cta">
+    <section class="section final-cta" aria-labelledby="finalTitle">
       <div class="container narrow center-text">
-        <img src="assets/logo-suavozseupoder.webp" class="final-logo" alt="Sua Voz, Seu Poder" width="1536" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';">
-        <h2>Sua voz pode ser o ponto de virada da sua história.</h2>
-        <p class="lead">Veja como os ingressos START e VIP foram apresentados na edição de junho de 2026:</p>
+        <span class="eyebrow center">Uma campanha sobre voz e presença</span>
+        <img src="assets/logo-suavozseupoder.webp" class="final-logo" alt="Marca Sua Voz, Seu Poder" width="1536" height="1024" loading="lazy" decoding="async">
+        <h2 id="finalTitle">Uma experiência pensada para quem quer ser ouvida.</h2>
+        <p class="lead">Explore a estrutura da campanha de 2026: uma mensagem em vídeo, depoimentos e duas modalidades de participação. Esta apresentação é histórica e não recebe inscrições.</p>
         <div class="center-actions">
-          <button type="button" data-preview-action class="btn btn-vip" data-ticket="VIP" data-value="97.00">Explorar experiência VIP</button>
-          <button type="button" data-preview-action class="btn btn-start-subtle" data-ticket="Start" data-value="27.90">Comprar Start por R$ 27,90</button>
+          <a href="#ingressos" class="btn btn-vip">Rever os ingressos START e VIP</a>
+          <a href="#vsl" class="btn btn-ghost">Assistir à mensagem da Noemiah</a>
         </div>
       </div>
     </section>
@@ -325,10 +315,10 @@
   <footer class="footer">
     <p>Prévia técnica de portfólio produzida pela MFX Creativee a partir de uma campanha de 2026. Não é uma página de venda ativa.</p>
     <p>© 2026 Sua Voz, Seu Poder. Todos os direitos reservados.</p>
-    <p>LGPD: Seus dados estão seguros e serão utilizados apenas para a comunicação e confirmação deste evento.</p>
+    <p>Esta prévia não coleta inscrições nem processa pagamentos. Vídeos externos só são carregados quando reproduzidos.</p>
   </footer>
 
-  <a href="#ingressos" class="floating-buy">ESCOLHER MEU INGRESSO</a>
+  <a href="#ingressos" class="floating-buy">CONHECER START E VIP</a>
   <dialog class="demo-modal" id="demoModal" aria-labelledby="demoModalTitle" aria-describedby="demoModalText">
     <span class="eyebrow">Experiência de demonstração</span>
     <h2 id="demoModalTitle">Esta edição já aconteceu.</h2>

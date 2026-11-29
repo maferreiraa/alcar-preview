@@ -1,110 +1,104 @@
 # Case 03 — Luísa Santana | Imóveis com História
-**MFX Creativee · Portfólio de landing pages white-label · Estudo demonstrativo de redesign imobiliário**
 
-**Origem de referência:** [maferreiraa/luisaimoveis](https://github.com/maferreiraa/luisaimoveis) (ramo main). **O repositório original não foi alterado.**
+**MFX Creativee · Portfólio white-label · STATUS: FECHADO (MVP demonstrativo)**
 
-**Prévia interativa:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+- **Apresentação HTML para agências:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa-case.html
+- **Site público de demonstração:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+- **Painel administrativo:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ (acesso restrito)
+- **Catálogo de imóveis:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/imoveis/
+- **Matérias publicadas:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materias/
+- **Referência de origem (preservada):** https://github.com/maferreiraa/luisaimoveis
 
-**Apresentação do case MFX:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa-case.html
+## 1. Proposta e posicionamento
 
-## Resumo executivo
+Construir uma experiência imobiliária editorial em que linguagem de marca, arquitetura visual e gestão de conteúdos funcionem juntos. O visitante vê um site de curadoria com personalidade; a agência vê a possibilidade de entregar um site que a pessoa responsável consegue administrar.
 
-Redesign conceitual de uma landing page para a proposta de curadoria imobiliária "Imóveis com História", com linguagem editorial premium, vitrine de arquitetura, conteúdo de marca e interações leves e responsivas. Demonstra capacidade de execução front-end white-label em uma terceira vertical: **mercado imobiliário**.
+**É um case demonstrativo de portfólio.** Não afirmar contratação da marca titular, autorização comercial, anúncio real de propriedades, vendas, leads ou métricas de desempenho. Fotos e imóveis da vitrine são ilustrações.
 
-Este projeto é um **estudo de portfólio**, não uma prova de contratação, autorização da titular da marca, disponibilidade de imóveis ou resultados comerciais.
+## 2. Entrega principal — desenvolvida
 
-## Problema de experiência observado no projeto original
+### Site público, visual e navegação
 
-- O hero original já tinha vídeo do YouTube em autoplay e looping: diferencial criativo a preservar. O desenvolvimento refinou o enquadramento responsivo, a camada de contraste e a organização visual sem removê-lo.
-- Navegação desaparecia em telas até 900px sem menu substituto.
-- Texto do hero tinha line-height muito apertado (.95), prejudicando leitura.
-- Vitrine continha três nomes narrativos com fotos de banco de imagens, mas botões levavam para um número real de WhatsApp — no estudo estes imóveis não podem ser tratados como anúncios.
-- Bloco de "tour" era um placeholder ilustrativo, sem reprodução funcional naquele local.
-- Temas de blog estavam apresentados como pautas, não artigos desenvolvidos.
+- Preservado o **vídeo original no hero em autoplay, mudo e looping**. A reprodução em navegadores reais depende das políticas do YouTube e do dispositivo.
+- Linguagem editorial com verde profundo, creme, terracota e fontes Cormorant Garamond/Manrope.
+- Menu mobile, estrutura semântica, links por âncora e adaptação responsiva.
+- Vitrines de imóveis e matérias alimentadas pelos arquivos editáveis do CMS.
+- **Sliders** com 3 cards visíveis no desktop (>800px) e 1 card no mobile (até 800px); setas, toque e teclado, links **VER TODOS**.
+- Novos registros do CMS aparecem primeiro, por inversão da ordem do array JSON. Registros com `publicado: false` não entram nas vitrines nem nas listagens.
+- Filtros Todos/Casas/Apartamentos na vitrine de imóveis.
+- WhatsApp flutuante discreto em todas as páginas com contato e mensagem fornecidos pela responsável pelo portfólio (destino MFX).
 
-## Solução demonstrativa
+### Páginas internas
 
-### Identidade e primeira dobra
-- Preserva o vocabulário visual verde-escuro, creme, terracota e tipografia serifada do original.
-- Hero com vídeo original do YouTube em autoplay mudo e looping, enquadramento responsivo, degradê de contraste e texto HTML legível; imagem ilustrativa funciona como fallback visual.
-- Aviso visível de estudo de portfólio, sem atendimento real.
+- Cada imóvel tem uma **LP própria**, carregada conforme o identificador `imovel/?id=...`.
+- As páginas têm título, foto, narrativa, detalhes opcionais, galeria opcional e formulário de interesse em modo demonstração.
+- Cada matéria tem página própria `materia/?id=...`, com capa, categoria, resumo e texto.
+- Existem galerias completas em `imoveis/` e `materias/`.
 
-### Mobile e experiência de navegação
-- Menu responsivo acessível com botão que gerencia aria-expanded.
-- Grelha de imóveis e artigos adaptadas para tablets e celulares.
-- Foco visível, link "pular conteúdo", ajuste de espaçamento e redução de movimento sob preferência de acessibilidade.
+### Painel de gestão
 
-### Vitrine editorial e interações
-- Três exemplos originais de narrativa imobiliária: "O casarão das janelas verdes", "Taco, brisa e silêncio" e "A casa dos cobogós".
-- Filtros funcionais Todos / Casas / Apartamentos.
-- Cards com descrição e janela de detalhes **demonstrativa**.
-- Nenhum dado inventado sobre preços, metragens, localização exata, disponibilidade, atendimento ou proprietários.
-- Imagens externas do Unsplash tratadas explicitamente como **ilustrativas** e não imóveis anunciados.
+- **Sveltia CMS + Additions/Cloudflare** como autenticação de painel, sem exigir que o editor compartilhe as credenciais pessoais GitHub da responsável.
+- Edição e cadastro de imóveis e matérias, upload de fotos, campo de publicação/ocultação.
+- Dados persistidos em `content/imoveis.json` e `content/materias.json` por commits no GitHub. O GitHub Pages atualiza o site depois do deploy.
+- A responsável pelo projeto testou o cadastro de conteúdo e confirmou o registro de matéria no repositório e a publicação no GitHub Pages.
+- O botão de salvar no CMS recebeu o rótulo **Publicar** como ajuste visual; a operação nativa de commit continua sujeita ao CMS e às permissões da conta.
+- Orientações de dimensão de imagem no editor: imóvel 1920 × 1080 px; matéria 1600 × 900 px; galeria 1200 × 800 px.
 
-### Vídeo e desempenho
-- Preserva o vídeo de fundo original no hero, com autoplay, mute, loop, playsinline e controles ocultos. A reprodução automática pode variar de acordo com políticas do navegador e disponibilidade do YouTube.
-- A versão revisada para apresentação ao público mantém o vídeo no hero e remove as seções independentes de filme e contato, a pedido da responsável pelo portfólio.
-- Miniaturas e fotografias abaixo da primeira dobra marcadas para lazy loading; primeiro visual marcado com prioridade alta.
-- Sem frameworks de interface, bibliotecas de animação, pixels, checkout ou endpoints de leads.
+## 3. Fluxo editorial
 
-### Conteúdo e contato
-- Área de marca organizada em arquitetura, memória e possibilidades.
-- Ideias de editoria exibidas como sugestões, não artigos publicados.
-- CTA final e botões de detalhes abrem diálogos informativos sem enviar mensagens a terceiros.
-- A cópia foi trabalhada como *exercício demonstrativo*, e não como estratégia final aprovada pela marca ou pela agência.
+1. Editor acessa o painel com conta própria.
+2. Preenche campos do imóvel ou matéria e seleciona se fica publicado.
+3. CMS registra a edição no GitHub.
+4. GitHub Pages executa o deploy.
+5. O item visível aparece no início do slider, nas listas completas e na sua página dedicada.
 
-## Stack técnico
-HTML5 semântico, CSS3 responsivo, JavaScript nativo, fontes Google, imagens ilustrativas Unsplash, vídeo do YouTube em autoplay/loop no hero. Prévia hospedada no GitHub Pages.
+A publicação **não é instantânea**: depende do deploy.
 
-## Escopo e evidências
+## 4. Possibilidade de produto adicional — agente editorial de IA
 
-| Item | Estado |
-| --- | --- |
-| Redesign e código independente no GitHub | Concluído |
-| Hero, menu mobile, filtros e diálogos | Implementados |
-| Vídeo do hero (autoplay e loop) | Configurado no código; depende de permissão de autoplay do navegador e do YouTube |
-| Vídeo autônomo na seção filme | Removido da versão pública, que prioriza o vídeo no hero |
-| Assets de banco de imagens | Referências externas; verificar no navegador |
-| Links de atendimento reais | Não existem na prévia |
-| PageSpeed / Core Web Vitals | Ainda não medidos para esta prévia |
-| QA visual real desktop e celular | A validar com revisão da usuária |
-| SEO comercial / copy final | Não são objetivo do exercício white-label |
-| Conversão, leads, vendas e ROI | Sem dados; não afirmar |
+**Conceito ofertável, NÃO implementado no Case 03.**
 
-## Mensagem para agência
+Uma entrega futura poderia incluir um **agente de copy baseado na linguagem da marca e no esquema editorial do CMS**, capaz de receber informações estruturadas e sugerir:
 
-"A MFX Creativee transforma o direcionamento criativo da agência em landing pages responsivas, com acabamento visual, componentes funcionais e atenção à experiência do usuário. Neste estudo para a vertical imobiliária, a entrega demonstra direção de interface editorial, menus mobile, filtros, vídeo em looping no hero, LPs individuais e preservação das integrações desativadas."
+- Fichas narrativas de imóveis e descrições de produtos/serviços.
+- Matérias, chamadas, resumos, títulos e textos para páginas internas.
+- Variações de linguagem por público, mantendo os exemplos e o tom aprovados pela marca.
+- Saída organizada nos campos do CMS, pronta para revisão e publicação humana.
 
-## Pendências para divulgação externa
-- Revisar visual no desktop e mobile e validar links de imagem e vídeo em navegador real.
-- Se quiser usar a marca e imagens de uma pessoa/empresa real em apresentações públicas, confirmar permissões aplicáveis.
-- Capturar screenshots reais e, opcionalmente, testar PageSpeed para apresentar métricas comprováveis.
-- Incluir no site central do portfólio apenas como **estudo de redesign demonstrativo**, sem alegar contratação.
+**Fluxo sugerido:** briefing e fatos verificados → diretrizes de tom → rascunho assistido → aprovação humana → publicação pelo painel.
 
-## Texto resumido para card de portfólio
-**Luísa Santana — Imóveis com História | Landing page editorial (estudo)**
+O agente **não está criado, conectado ao painel ou autorizado a publicar automaticamente** neste MVP. Sua implantação dependeria de escopo, escolha de ferramenta, acesso, custo, privacidade e regras de revisão do cliente.
 
-Experiência imobiliária de apresentação premium, com hero em vídeo automático e looping, vitrine conceitual filtrável, storytelling e menu mobile. Implementada com HTML, CSS e JavaScript, sem integrações comerciais ativas ou imóveis anunciados.
+### Oferta white-label possível à agência
 
-**Prévia:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
+**Site + páginas internas + painel de conteúdo** como solução principal, com **Agente Editorial de IA** como módulo opcional e independente. O conceito pode ser adaptado às verticais de imóveis, produtos, notícias e serviços.
 
-## Expansão do Case 03 — MVP administrativo e LPs de imóveis
+## 5. Integrações planejadas — não ativas
 
-Após a primeira versão, acrescentamos uma demonstração técnica com painel de conteúdo baseado em Sveltia CMS + GitHub, JSON de imóveis e matérias, vitrine e artigos carregados dinamicamente, páginas específicas por imóvel e formulário de interesse demonstrativo com atribuição de origem. Há botão de WhatsApp fixo com destino comercial MFX informado pela responsável, separado do formulário demonstrativo ainda inativo.
+- Formulário nas LPs de imóveis contém nome, WhatsApp, e-mail, consentimento e identificação da página/imóvel, mas **não envia leads reais**.
+- Modelo de Apps Script e planilha com notificações independentes por e-mail e WhatsApp está em `integracoes/luisa-mvp/Code.gs`, sem implantação nem credenciais de produção.
+- Para entregar ao cliente real: configurar destino e privacidade LGPD, controle de spam, validação dos envios, modelo aprovado da Meta e operação de suporte.
+- Não há resultados reais de venda/conversão nem métricas PageSpeed verificadas.
 
-A arquitetura de leads foi documentada em `integracoes/luisa-mvp/Code.gs` como **modelo** para uma planilha de 12 colunas, WhatsApp clicável e alertas independentes por e-mail/Meta Cloud API com registro de status. **Nenhum formulário público está ligado a planilha real e nenhuma notificação está ativa.** O template Meta com quatro campos, permissões Google e homologação de ponta a ponta ainda dependem de configuração posterior.
+## 6. Stack
 
-**URLs:**
-- CMS: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/
-- Exemplo de imóvel: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/imovel/?id=casarao-janelas-verdes
-- Exemplo de matéria: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/materia/?id=apartamentos-antigos
+HTML, CSS, JavaScript, Sveltia CMS, Sveltia CMS Additions em Cloudflare Workers, GitHub Pages e JSON. O repositório original `maferreiraa/luisaimoveis` permanece intacto.
 
-**Pendências de QA adicionais:** testes visuais e de acessibilidade em desktop/mobile, desempenho, reprodução do hero, formulário demo e teste do Apps Script apenas com dados fictícios. A responsável já criou registros de matéria e imóvel e confirmou a publicação no GitHub Pages. Nenhuma nota PageSpeed está afirmada para a versão expandida.
+## 7. Texto de apresentação à agência
 
-## Ajuste de apresentação ao visitante
+> Uma landing page pode ser só a primeira dobra de uma entrega muito maior. No Case 03, a MFX Creativee desenvolveu uma experiência imobiliária editorial com vídeo em destaque, sliders dinâmicos, páginas próprias para imóveis e matérias e painel para publicação de conteúdo por usuário e senha. A arquitetura pode receber, sob demanda, um agente editorial de IA configurado para escrever no tom da marca, sempre com revisão humana antes de publicar.
 
-A página principal foi refinada para parecer uma experiência editorial imobiliária direcionada ao público final, não um relatório de implementação. Removidas as seções numeradas 04 (filme independente) e 06 (contato explicativo). A seção de matérias foi renumerada para 04 e a sequência restante foi preservada. O vídeo principal no hero, a vitrine, as LPs individuais e o WhatsApp flutuante continuam. As informações necessárias para esclarecer a natureza ilustrativa dos imóveis e o estado inativo da captação permanecem discretas no site.
+## 8. Critérios de fechamento
 
-## Slider de publicações e ver todos
+- [x] Site de demonstração publicado, com vídeo no hero.
+- [x] Páginas individuais de imóveis e matérias.
+- [x] Catálogo e blog administráveis pelo CMS.
+- [x] Login via infraestrutura Additions/Cloudflare e integração GitHub.
+- [x] Sliders responsivos e páginas VER TODOS.
+- [x] WhatsApp flutuante configurado.
+- [x] Apresentação HTML da MFX concluída e atualizada.
+- [x] Posicionamento do agente editorial como módulo **opcional/futuro**.
+- [ ] **Não faz parte do fechamento demonstrativo:** produção de leads, e-mails/WhatsApp automáticos, agente de IA real e integrações comerciais.
+- [ ] QA visual em todos os dispositivos e medições de performance/SEO poderão ser realizados antes de oferecer uma solução comercial como produção.
 
-Foi implementada apresentação cronológica inversa (novos registros do CMS primeiro) em ambas as vitrines, com slider de 3 cards no desktop e 1 no mobile, navegação manual, seção VER TODOS e páginas completas de imóveis e matérias. Somente registros marcados `publicado: true` são exibidos. A ordenação usa a posição no JSON (o CMS insere novos ao final) e não inventa datas de publicação.
+**Conclusão:** Case 03 fechado como peça de portfólio; a demonstração não deve ser descrita como site imobiliário comercial homologado.

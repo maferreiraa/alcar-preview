@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#11212d">
+  <title>Case 03 — Luísa Santana | MFX Creativee</title>
+  <meta name="description" content="Estudo de redesign de landing page imobiliária editorial: front-end, vitrine interativa e experiência responsiva. Um case white-label da MFX Creativee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#11212d;--navy2:#183542;--coral:#e0695d;--coral-dark:#bc5148;--cream:#fbf9f6;--paper:#fff;--ink:#19313a;--muted:#60727a;--line:#dce4e4;--gold:#dcc194}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:400 16px/1.75 "DM Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{font:700 1em/1.13 Manrope,sans-serif;letter-spacing:-.05em}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1170px,calc(100% - 56px));margin:auto}
+    .top{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.15);color:#fff;position:relative;z-index:10}
+    .top .wrap{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font:800 1.22rem Manrope,sans-serif;letter-spacing:-.07em}
+    .brand span{color:var(--coral)}
+    .topnav{display:flex;gap:22px;align-items:center}
+    .topnav a{font-size:.79rem;color:#dce6e8;font-weight:800}
+    .topnav a:hover{color:#fff}
+    .hero{background:var(--navy);color:#fff;padding:82px 0 96px;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:-200px -180px auto auto;width:800px;height:800px;background:radial-gradient(circle,rgba(224,105,93,.15),transparent 60%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(28px,5vw,90px)}
+    .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--coral);display:inline-flex;align-items:center;gap:10px}
+    .eyebrow::before{content:"";width:25px;height:2px;background:currentColor}
+    .hero h1{font-size:clamp(3rem,5.6vw,5.7rem);margin:22px 0}
+    .hero h1 span{color:#e5a49a}
+    .hero-copy{font-size:1.06rem;color:#cfdee2;line-height:1.78;max-width:56ch}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .chips span{font-weight:700;font-size:.72rem;border:1px solid rgba(255,255,255,.2);color:#dbe4e8;padding:7px 11px;border-radius:999px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:51px;border-radius:8px;border:1px solid transparent;padding:12px 22px;font-weight:800;font-size:.84rem;transition:background .2s ease,transform .2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-coral{background:var(--coral);color:#fff}
+    .btn-coral:hover{background:var(--coral-dark)}
+    .btn-ghost{border-color:rgba(255,255,255,.36);color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+    .hero-figure{position:relative;margin:0}
+    .hero-figure img{height:min(580px,49vw);width:100%;object-fit:cover;object-position:center;filter:saturate(.86);border-radius:16px;border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 74px rgba(0,0,0,.4)}
+    .figure-label{position:absolute;bottom:28px;left:-20px;background:var(--coral);color:#fff;padding:13px 18px;border-radius:6px;font-size:.7rem;font-weight:800}
+    .figure-caption{margin-top:12px;color:#c6d2d8;font-size:.76rem}
+    .strip{background:#fff;border-bottom:1px solid var(--line)}
+    .strip-grid{padding:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+    .strip strong{display:block;color:var(--coral-dark);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+    .strip span{display:block;font-size:.92rem;font-weight:700;margin-top:3px}
+    .section{padding:85px 0}
+    .section-white{background:#fff}
+    .section-dark{background:var(--navy);color:#fff}
+    .section h2{font-size:clamp(2.1rem,4vw,3.75rem);max-width:920px;margin:16px 0 20px}
+    .section-lead{font-size:1.03rem;color:var(--muted);max-width:760px}
+    .section-dark .section-lead{color:#bed1d7}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,75px);align-items:start}
+    .body-text{font-size:1.07rem;line-height:1.92;color:#46606b}
+    .box-note{background:#fff0ed;border-left:4px solid var(--coral);padding:27px 30px;border-radius:0 12px 12px 0;line-height:1.85}
+    .box-note strong{display:block;color:var(--ink);margin-bottom:7px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:34px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:29px;background:#fff}
+    .card span{color:var(--coral-dark);font-weight:800;letter-spacing:.14em;font-size:.71rem}
+    .card h3{font-size:1.27rem;margin:16px 0 10px}
+    .card p{font-size:.92rem;color:var(--muted);line-height:1.8}
+    .journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:35px}
+    .journey article{padding:20px 11px 10px 0;border-top:3px solid var(--coral)}
+    .journey b{color:#f0a49b;font-size:.73rem}
+    .journey h3{font-size:1.04rem;margin:13px 0 9px;letter-spacing:-.025em}
+    .journey p{font-size:.82rem;line-height:1.72;color:#c1d0d7}
+    .panel{background:#f4f1ec;border:1px solid #e6e2d8;border-radius:17px;padding:29px;margin-top:30px}
+    .panel strong{color:var(--coral-dark)}
+    .panel p{font-size:.94rem;line-height:1.8;color:#53696c}
+    .techs{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}
+    .techs span{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);border-radius:7px;font-weight:800;font-size:.8rem;padding:9px 12px}
+    .last-cta{background:#fff0eb;padding:75px 0}
+    .last-cta .wrap{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center}
+    .last-cta h2{font-size:clamp(2.05rem,4vw,3.45rem);margin:14px 0}
+    .last-cta p{color:#52636a;max-width:600px}
+    .last-cta .btn{min-width:210px}
+    .fineprint{font-size:.85rem;line-height:1.85;color:var(--muted);margin-top:18px;max-width:95ch}
+    footer{background:var(--navy);color:#b3c6cd;padding:32px 0;font-size:.82rem}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px}
+    footer strong{color:#fff}
+    @media(max-width:940px){
+      .hero-grid{grid-template-columns:1fr;gap:35px}
+      .hero-figure{max-width:700px}
+      .hero-figure img{height:490px}
+      .split{grid-template-columns:1fr}
+      .journey{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .last-cta .wrap{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{width:calc(100% - 32px)}
+      .top .wrap{min-height:70px}
+      .topnav{gap:12px}.topnav a{font-size:.72rem}
+      .hero{padding:55px 0 63px}
+      .hero h1{font-size:clamp(2.7rem,11vw,4rem)}
+      .hero-copy{font-size:1rem}
+      .hero-figure img{height:390px}
+      .figure-label{left:12px;bottom:25px}
+      .actions{display:grid}
+      .btn{width:100%}
+      .section{padding:62px 0}
+      .strip-grid,.cards{grid-template-columns:1fr}
+      .strip-grid{gap:14px}
+      .strip-grid>div{padding:7px 0;border-bottom:1px solid var(--line)}
+      .strip-grid>div:last-child{border:0}
+      .card{padding:24px}
+      .journey{grid-template-columns:1fr 1fr}
+      .last-cta{padding:55px 0}
+      footer .wrap{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="MFX Creativee, início">MFX <span>creativee.</span></a>
+      <nav class="topnav" aria-label="Cases"><a href="noemiah-case.html">Case 02</a><a href="#solucao">A solução</a></nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="caseTitle">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">MFX Creativee · White-label · Case 03</span>
+          <h1 id="caseTitle">Um olhar editorial. <span>Uma experiência digital.</span></h1>
+          <p class="hero-copy">Uma nova interpretação da landing page de <strong>Luísa Santana — Imóveis com História</strong>, com storytelling arquitetônico, vitrine interativa e navegação responsiva.</p>
+          <div class="chips">
+            <span>Imobiliário</span><span>Landing page editorial</span><span>UI + Front-end</span><span>Estudo demonstrativo</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-coral" href="luisa/" target="_blank" rel="noopener">Explorar a landing page ↗</a>
+            <a class="btn btn-ghost" href="#solucao">Conhecer o projeto</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" alt="Fotografia arquitetônica ilustrativa usada no redesign conceitual de Luísa Santana" width="1000" height="750" fetchpriority="high" decoding="async">
+          <span class="figure-label">03 / Imóveis com História</span>
+          <figcaption class="figure-caption">Fotografia ilustrativa de banco de imagens utilizada no estudo.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="strip">
+      <div class="wrap strip-grid">
+        <div><strong>Referência criativa</strong><span>Luísa Santana · Imóveis com História</span></div>
+        <div><strong>Vertical</strong><span>Curadoria e apresentação imobiliária</span></div>
+        <div><strong>Entregável</strong><span>Redesign e interface navegável responsiva</span></div>
+      </div>
+    </section>
+    <section class="section section-white">
+      <div class="wrap">
+        <span class="eyebrow">01 / Contexto</span>
+        <h2>Quando a arquitetura pede uma apresentação à altura.</h2>
+        <div class="split" style="margin-top:32px">
+          <p class="body-text">O projeto de origem apresentava imóveis com narrativa, personalidade e valor arquitetônico. Nosso estudo refinou a primeira dobra, os blocos editoriais e os pontos de interação para comunicar esse posicionamento em uma página visualmente coesa.</p>
+          <aside class="box-note"><strong>Escopo white-label</strong>A agência pode fornecer a estratégia, a copy e a identidade. A MFX traduz esse material em front-end, responsividade e componentes funcionais, contribuindo com sugestões de UX quando necessário.</aside>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="solucao">
+      <div class="wrap">
+        <span class="eyebrow">02 / O que foi implementado</span>
+        <h2>Uma interface para transformar imóveis em narrativas.</h2>
+        <p class="section-lead">A prévia reúne uma direção visual editorial e componentes simples, úteis e verificáveis em código.</p>
+        <div class="cards">
+          <article class="card"><span>01 / IDENTIDADE</span><h3>Design editorial premium</h3><p>Hero fotográfico amplo, tipografia serifada, verde profundo, texturas de cor e ritmo de leitura com seções bem definidas.</p></article>
+          <article class="card"><span>02 / EXPERIÊNCIA</span><h3>Vitrine filtrável</h3><p>Três propostas conceituais com filtros Todos, Casas e Apartamentos, além de janelas de detalhes sem levar a anúncios inexistentes.</p></article>
+          <article class="card"><span>03 / MOBILE</span><h3>Menu funcional e layout flexível</h3><p>Navegação adaptável ao celular, cards reorganizados e controles de foco, acessibilidade e interação.</p></article>
+          <article class="card"><span>04 / DESEMPENHO</span><h3>Vídeo somente quando solicitado</h3><p>O iframe automático do YouTube foi substituído por uma miniatura; o player é inserido no clique, reduzindo o trabalho inicial do navegador.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-dark">
+      <div class="wrap">
+        <span class="eyebrow">03 / Jornada da página</span>
+        <h2>Uma sequência que dá espaço à experiência.</h2>
+        <p class="section-lead">Da primeira impressão à exploração do universo de marca, com chamadas coerentes para um ambiente demonstrativo.</p>
+        <div class="journey">
+          <article><b>01</b><h3>Primeira dobra</h3><p>Promessa editorial, imagem marcante e CTA para explorar.</p></article>
+          <article><b>02</b><h3>Conceito</h3><p>Apresentação do olhar de curadoria arquitetônica.</p></article>
+          <article><b>03</b><h3>Vitrine</h3><p>Exemplos e filtros de categorias imobiliárias.</p></article>
+          <article><b>04</b><h3>Conteúdo</h3><p>Manifesto da marca, vídeo e pautas editoriais.</p></article>
+          <article><b>05</b><h3>Contato</h3><p>Interação ilustrativa sem enviar dados reais.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-white">
+      <div class="wrap">
+        <span class="eyebrow">04 / Transparência do projeto</span>
+        <h2>Uma demonstração funcional, sem inventar anúncios.</h2>
+        <p class="section-lead">As imagens de propriedades são de banco de imagens. Os nomes dos imóveis servem ao storytelling do conceito original — não representam unidades verificadas, metragens, preços ou disponibilidade para compra.</p>
+        <div class="panel">
+          <p><strong>O que está funcionando na prévia:</strong> menu mobile, filtros, diálogos de detalhes, scroll por âncoras e carregamento de vídeo sob demanda. <strong>O que foi propositalmente desativado:</strong> WhatsApp comercial, captação de leads, checkout e eventuais promessas de disponibilidade.</p>
+        </div>
+        <p class="fineprint">Ainda não há nota PageSpeed ou dados reais de conversão para este redesign. O teste de performance e a revisão final no navegador são etapas de validação, não resultados declarados.</p>
+      </div>
+    </section>
+    <section class="section section-dark">
+      <div class="wrap">
+        <span class="eyebrow">05 / Implementação</span>
+        <h2>Desenvolvimento leve, sem depender de um construtor visual.</h2>
+        <p class="section-lead">A estrutura foi criada para mostrar execução em código e permitir adaptações de layout e componentes sob briefing da agência.</p>
+        <div class="techs"><span>HTML5 semântico</span><span>CSS3 responsivo</span><span>JavaScript nativo</span><span>GitHub Pages</span><span>Menu mobile</span><span>Filtros interativos</span><span>Vídeo sob demanda</span></div>
+        <p class="fineprint" style="color:#bfd0d8">Este é um estudo de redesign de uma referência pública do GitHub. Não alegamos contratação, autorização comercial da titular da marca, métricas de venda ou relação com imóveis reais.</p>
+      </div>
+    </section>
+    <section class="last-cta">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Explore o Case 03</span>
+          <h2>Design e front-end em funcionamento.</h2>
+          <p>Conheça o resultado completo da Luísa Imóveis, com adaptação para desktop e celular e interações demonstrativas.</p>
+        </div>
+        <a class="btn btn-coral" href="luisa/" target="_blank" rel="noopener">Abrir demonstração ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span><strong>MFX Creativee</strong> · Desenvolvimento de landing pages white-label</span><span>Case 03 · Estudo de redesign imobiliário</span></div>
+  </footer>
+</body>
+</html>

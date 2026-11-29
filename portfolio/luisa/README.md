@@ -44,3 +44,12 @@ Este MVP não inclui um agente em operação, nem publicação automática por I
 O fluxo básico do CMS foi usado para publicar registros de teste no repositório. O código e as páginas do site estão no GitHub Pages. A visualização em cada dispositivo, a performance e a acessibilidade devem continuar sendo validadas em testes específicos.
 
 A origem `maferreiraa/luisaimoveis` foi usada como referência e não foi alterada. Fotos e imóveis da demonstração são ilustrativos. Não afirmar contratação, autorização comercial da marca, anúncios reais, métricas PageSpeed não medidas, vendas ou leads efetivos.
+
+
+## Visita ao painel para quem avalia o portfólio
+
+**Tour público em modo de leitura:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/visita-painel/
+
+A página permite pesquisar, explorar imóveis e matérias publicados e consultar os campos de cadastro. Não é uma sessão do Sveltia CMS: usa apenas JSON público e não oferece operações de escrita ou acesso a rascunhos, credenciais, API ou repositório privado.
+
+**Acesso ao painel real:** https://maferreiraa.github.io/alcar-preview/portfolio/luisa/admin/ (restrito). O Sveltia CMS Additions tem papel `Viewer` nativo que pode ser atribuído pela administradora a usuários específicos quando ela desejar conceder leitura autêntica do CMS. Nenhuma conta com senha pública foi disponibilizada.

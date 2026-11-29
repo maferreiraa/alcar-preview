@@ -58,9 +58,20 @@
 .article-cta h2{font-size:clamp(2.8rem,4vw,4rem);margin:0 0 16px}
 .article-cta p:not(.overline){margin-bottom:27px;color:#607567}
 .article-cta .button{width:max-content}
-.wa-fixed{position:fixed;right:18px;bottom:22px;z-index:100;display:inline-flex;align-items:center;gap:10px;padding:13px 19px;background:#1a8c54;color:#fff;border:2px solid rgba(255,255,255,.3);box-shadow:0 10px 34px rgba(0,0,0,.25);border-radius:999px;font:800 .82rem var(--sans);letter-spacing:.01em}
-.wa-fixed:hover{background:#177344;transform:translateY(-2px)}
-.wa-fixed .wa-symbol{font-size:1.1rem;width:22px;height:22px;border:2px solid currentColor;display:grid;place-items:center;border-radius:50%;line-height:1}
+/* Botão flutuante discreto com cor oficial e símbolo WhatsApp original. */
+.wa-fixed{
+  position:fixed;right:18px;bottom:18px;z-index:100;
+  display:grid;place-items:center;
+  width:52px;height:52px;min-width:52px;min-height:52px;
+  padding:0;margin:0;border:0;border-radius:50%;
+  background:#25D366;color:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.wa-fixed:hover{background:#20bd5a;transform:translateY(-2px);box-shadow:0 6px 17px rgba(0,0,0,.22)}
+.wa-fixed:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa-fixed svg{display:block;width:29px;height:29px;fill:currentColor}
 .wa-info-dialog{width:min(480px,calc(100% - 32px));padding:0;border:0;border-radius:9px;box-shadow:0 28px 80px rgba(0,0,0,.25)}
 .wa-info-dialog::backdrop{background:rgba(3,23,13,.67)}
 .wa-info-inner{padding:38px 30px;background:#f6f2e9;color:#203b32}
@@ -96,6 +107,7 @@
   .article-cover-wrap{width:100%}
   .article-head h1{font-size:clamp(3.2rem,12vw,4.5rem)}
   .article-body{font-size:1.01rem;line-height:1.85}
-  .wa-fixed{right:12px;bottom:12px;padding:11px 13px;font-size:.75rem}
+  .wa-fixed{right:12px;bottom:12px;width:48px;height:48px;min-width:48px;min-height:48px}
+  .wa-fixed svg{width:27px;height:27px}
 }
 @media(prefers-reduced-motion:reduce){.wa-fixed{transition:none}}

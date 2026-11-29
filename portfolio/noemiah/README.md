@@ -22,3 +22,10 @@ Os recursos visuais são carregados do domínio público já usado na campanha o
 - Verificar exatidão de preços e benefícios junto ao histórico aprovado pela contratante.
 - Redigir apresentação específica da MFX para o case.
 - Decidir se a apresentação final será apenas case histórico ou página de evento para nova edição (nunca inventar datas/preços).
+
+## Correção de caminhos de imagens
+
+- As cinco imagens originais agora estão **copiadas para esta pasta no repositório de prévia**, em `portfolio/noemiah/` e `portfolio/noemiah/assets/`.
+- HTML e CSS usam caminhos relativos locais. A prévia não depende mais do domínio `noemiahalvez.com` para carregar hero, foto da mentora, local, logo ou fundo.
+- A imagem de compartilhamento social passou a usar a cópia da capa na prévia.
+- Confirmação de presença dos arquivos no GitHub concluída. A renderização final ainda depende da publicação do GitHub Pages e da verificação no navegador.

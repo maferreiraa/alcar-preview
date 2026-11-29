@@ -8,15 +8,14 @@ backend:
 
 site_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
 display_url: https://maferreiraa.github.io/alcar-preview/portfolio/luisa/
-logo_url: ""
-media_folder: portfolio/luisa/uploads
+media_folder: /portfolio/luisa/uploads
 public_folder: /alcar-preview/portfolio/luisa/uploads
 
 collections:
   - name: imoveis
     label: Imóveis da vitrine
     label_singular: Imóvel
-    file: portfolio/luisa/content/imoveis.json
+    file: /portfolio/luisa/content/imoveis.json
     identifier_field: titulo
     summary: "{{titulo}} · {{categoria}}"
     fields:
@@ -51,7 +50,7 @@ collections:
   - name: materias
     label: Notícias e matérias
     label_singular: Matéria
-    file: portfolio/luisa/content/materias.json
+    file: /portfolio/luisa/content/materias.json
     identifier_field: titulo
     summary: "{{titulo}} · {{categoria}}"
     fields:

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#203b32">
+  <title>Imóvel | Luísa Santana — Imóveis com História</title>
+  <meta name="description" content="Apresentação individual de imóvel no estudo demonstrativo Luísa Santana, com informações, fotos e formulário de interesse ilustrativo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=hero-video-2">
+  <link rel="stylesheet" href="../detail.css?v=1">
+  <script src="../public-config.js" defer></script>
+  <script src="../content-pages.js" defer></script>
+  <script src="../whatsapp-widget.js" defer></script>
+</head>
+<body class="detail-page" data-page-type="imovel">
+  <div class="demo-banner" role="note"><span><strong>MFX Creativee</strong> · Exemplo de LP individual</span><span>Prévia demonstrativa · Não representa anúncio real ou formulário ativo</span></div>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../">Luísa <span>Santana</span><small>IMÓVEIS COM HISTÓRIA</small></a>
+      <nav class="detail-nav" aria-label="Navegação">
+        <a href="../#imoveis">← Todos os imóveis</a>
+        <a href="#interesse" class="nav-contact-detail">Tenho interesse ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="detail-hero" aria-labelledby="detailTitle">
+      <div class="detail-hero-photo" id="detailHeroPhoto"></div>
+      <div class="detail-hero-shade"></div>
+      <div class="section-frame detail-hero-inner">
+        <p class="overline light" id="detailBadge">CURADORIA · CARREGANDO</p>
+        <h1 id="detailTitle">Carregando imóvel...</h1>
+        <p id="detailSummary">Conheça o imóvel e seus detalhes.</p>
+        <div class="detail-actions">
+          <a href="#interesse" class="button button-solid" id="detailHeroCta">Demonstrar interesse ↗</a>
+          <a href="#detalhes" class="button button-outline">Conhecer detalhes</a>
+        </div>
+      </div>
+    </section>
+    <section class="detail-intro section" id="detalhes">
+      <div class="section-frame detail-columns">
+        <div>
+          <p class="overline">Imóveis com História / Página individual</p>
+          <h2 id="detailHeadline">Há histórias que começam com um endereço.</h2>
+          <div class="detail-facts" id="detailFacts"></div>
+        </div>
+        <div>
+          <h3>Sobre este espaço</h3>
+          <div class="detail-story" id="detailDescription"><p>Carregando informações...</p></div>
+          <p class="detail-demo-note" id="detailNote">Esta página faz parte de uma prévia de portfólio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="detail-gallery-section section" id="fotos" hidden>
+      <div class="section-frame">
+        <p class="overline">Galeria</p>
+        <h2>Detalhes para observar de perto.</h2>
+        <div class="detail-gallery" id="detailGallery"></div>
+      </div>
+    </section>
+    <section class="detail-interest section" id="interesse">
+      <div class="section-frame detail-interest-grid">
+        <div>
+          <p class="overline light">Próximo capítulo</p>
+          <h2>Vamos conversar sobre este imóvel?</h2>
+          <p>Em uma entrega comercial, este formulário registra o interesse na planilha e pode gerar notificações por e-mail e WhatsApp à corretora. Nesta prévia, o envio real está desativado até a integração ser homologada.</p>
+          <p class="detail-origin" id="interestOrigin"></p>
+        </div>
+        <form class="lead-form" id="leadForm" novalidate>
+          <h3>Quero saber mais</h3>
+          <p class="form-intro">Preencha os campos para demonstrar como funcionaria a captação de interessados.</p>
+          <label for="leadName">Nome completo</label>
+          <input id="leadName" name="nome" type="text" autocomplete="name" required maxlength="120" placeholder="Seu nome">
+          <label for="leadWhatsApp">WhatsApp com DDD</label>
+          <input id="leadWhatsApp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="22" placeholder="(34) 99999-9999">
+          <label for="leadEmail">E-mail</label>
+          <input id="leadEmail" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="seu@email.com">
+          <div class="honeypot" aria-hidden="true"><label for="leadWebsite">Website (deixe vazio)</label><input id="leadWebsite" name="website" type="text" autocomplete="off" tabindex="-1"></div>
+          <label class="form-consent"><input type="checkbox" name="consentimento" required><span>Concordo que meus dados sejam usados exclusivamente para retorno sobre o imóvel escolhido. Esta prévia não envia nem armazena informações.</span></label>
+          <input type="hidden" name="origem" id="leadOrigin">
+          <button class="button button-solid" type="submit" id="leadSubmit">Simular meu interesse ↗</button>
+          <p class="form-status" id="leadStatus" role="status" aria-live="polite">Modo demonstração · nenhum dado é armazenado ou enviado.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <button type="button" class="wa-fixed" data-whatsapp-contact aria-label="Abrir contato pelo WhatsApp">
+    <span class="wa-symbol" aria-hidden="true">◉</span><span>WhatsApp</span>
+  </button>
+  <footer class="footer">
+    <div class="section-frame footer-inner"><div><strong>Luísa Santana</strong><span>Imóveis com História · Estudo de portfólio</span></div><div><a href="../#imoveis">Voltar à vitrine</a></div></div>
+    <p class="legal">Página demonstrativa de imóvel. Dados editoriais ilustrativos. Nenhum lead é enviado sem ativação expressa e validação da integração.</p>
+  </footer>
+</body>
+</html>

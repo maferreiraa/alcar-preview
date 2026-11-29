@@ -17,9 +17,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=hero-video-2">
   <link rel="stylesheet" href="detail.css?v=wa-2">
+  <link rel="stylesheet" href="carrossel.css?v=1">
   <script defer src="public-config.js?v=wa-mfx-1"></script>
   <script defer src="script.js"></script>
-  <script defer src="catalogo.js?v=mvp-1"></script>
+  <script defer src="catalogo.js?v=slider-1"></script>
   <script defer src="whatsapp-widget.js?v=wa-mfx-1"></script>
 </head>
 <body>
@@ -94,43 +95,18 @@
           <button class="filter" type="button" data-filter="casa" aria-pressed="false">Casas <span>02</span></button>
           <button class="filter" type="button" data-filter="apartamento" aria-pressed="false">Apartamentos <span>01</span></button>
         </div>
-        <div class="property-grid">
-          <article class="property-card" data-category="casa">
-            <div class="property-image">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Fachada de casa com linhas arquitetônicas contemporâneas, imagem ilustrativa" width="900" height="675" loading="lazy" decoding="async">
-              <span class="property-index">01 / 03</span>
-            </div>
-            <div class="property-info">
-              <p class="property-type">CASA · INSPIRAÇÃO</p>
-              <h3>O casarão das janelas verdes</h3>
-              <p>Fachada marcante, luz tropical e detalhes que convidam a observar as histórias inscritas na arquitetura.</p>
-              <a class="text-button" href="imovel/?id=casarao-janelas-verdes">Conhecer o espaço <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="property-card" data-category="apartamento">
-            <div class="property-image">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" alt="Ambiente interno com acabamento elegante, fotografia ilustrativa" width="900" height="675" loading="lazy" decoding="async">
-              <span class="property-index">02 / 03</span>
-            </div>
-            <div class="property-info">
-              <p class="property-type">APARTAMENTO · INSPIRAÇÃO</p>
-              <h3>Taco, brisa e silêncio</h3>
-              <p>Um olhar para pisos originais, janelas amplas e a atmosfera de quem valoriza pequenas permanências.</p>
-              <a class="text-button" href="imovel/?id=taco-brisa-silencio">Conhecer o espaço <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="property-card" data-category="casa">
-            <div class="property-image">
-              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=900&auto=format&fit=crop" alt="Interior residencial com materiais e luz natural, fotografia ilustrativa" width="900" height="675" loading="lazy" decoding="async">
-              <span class="property-index">03 / 03</span>
-            </div>
-            <div class="property-info">
-              <p class="property-type">CASA · EXEMPLO CONCEITUAL</p>
-              <h3>A casa dos cobogós</h3>
-              <p>Um convite a imaginar a luz desenhando a casa, com sombra, respiro e arquitetura brasileira.</p>
-              <a class="text-button" href="imovel/?id=casa-cobogos">Conhecer o espaço <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+        <div class="catalog-carousel" data-carousel-section>
+          <div class="property-grid carousel-track" id="imoveisCarousel" data-catalog="imoveis" role="region" aria-roledescription="carrossel" aria-label="Imóveis da curadoria; deslize para ver mais" tabindex="0">
+            <p class="catalog-empty">Carregando imóveis...</p>
+          </div>
+          <div class="carousel-tools" aria-label="Navegação entre imóveis">
+            <button type="button" data-slide-prev aria-controls="imoveisCarousel" aria-label="Ver imóveis anteriores" hidden>←</button>
+            <span data-slide-status role="status" aria-live="polite" hidden></span>
+            <button type="button" data-slide-next aria-controls="imoveisCarousel" aria-label="Ver próximos imóveis" hidden>→</button>
+          </div>
+        </div>
+        <div class="catalog-bottom">
+          <a class="catalog-view-all" href="imoveis/" aria-label="Ver todos os imóveis publicados">VER TODOS <span aria-hidden="true">↗</span></a>
         </div>
         <p class="property-disclaimer">Imagens e imóveis apresentados como referências editoriais ilustrativas.</p>
       </div>
@@ -158,10 +134,18 @@
           <div><p class="overline">04 / Universo editorial</p><h2 id="journalTitle">Ideias para quem ama morar.</h2></div>
           <p>Arquitetura, interiores e cultura de morar. Um espaço de descobertas para quem aprecia imóveis com identidade.</p>
         </div>
-        <div class="journal-grid">
-          <article><span>ARQUITETURA</span><h3>Por que apartamentos antigos voltaram ao nosso imaginário?</h3><p>Arquitetura, luz e materiais que fazem dos apartamentos antigos lugares singulares.</p></article>
-          <article><span>INTERIORES</span><h3>Piso de taco e janelas altas: detalhes que atravessam gerações.</h3><p>Detalhes que atravessam gerações e transformam a experiência de morar.</p></article>
-          <article><span>PATRIMÔNIO</span><h3>Casas que contam a história de uma cidade.</h3><p>O que fachadas, jardins e materiais nos contam sobre os lugares onde vivemos.</p></article>
+        <div class="catalog-carousel" data-carousel-section>
+          <div class="journal-grid carousel-track" id="materiasCarousel" data-catalog="materias" role="region" aria-roledescription="carrossel" aria-label="Matérias publicadas; deslize para ler mais" tabindex="0">
+            <p class="catalog-empty">Carregando matérias...</p>
+          </div>
+          <div class="carousel-tools" aria-label="Navegação entre matérias">
+            <button type="button" data-slide-prev aria-controls="materiasCarousel" aria-label="Ver matérias anteriores" hidden>←</button>
+            <span data-slide-status role="status" aria-live="polite" hidden></span>
+            <button type="button" data-slide-next aria-controls="materiasCarousel" aria-label="Ver próximas matérias" hidden>→</button>
+          </div>
+        </div>
+        <div class="catalog-bottom">
+          <a class="catalog-view-all" href="materias/" aria-label="Ver todas as matérias publicadas">VER TODOS <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

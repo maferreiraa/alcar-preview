@@ -32,7 +32,7 @@ collections:
         options:
           - { label: Casa, value: casa }
           - { label: Apartamento, value: apartamento }
-      - { name: publicado, label: Exibir no site, widget: boolean, default: true }
+      - { name: publicado, label: Publicar no site, widget: boolean, default: true }
       - { name: demonstrativo, label: É um exemplo fictício?, widget: boolean, default: true, hint: Desmarcar apenas com dados reais e autorização do proprietário. }
       - { name: resumo, label: Texto curto do card, widget: text }
       - { name: descricao, label: Descrição completa da LP do imóvel, widget: text }
@@ -42,12 +42,20 @@ collections:
       - { name: vagas, label: Vagas (texto), required: false }
       - { name: preco, label: Preço (texto), required: false }
       - { name: imagem_url, label: URL de imagem ilustrativa externa, required: false, hint: Para o MVP; prefira o upload abaixo em projetos reais. }
-      - { name: imagem_upload, label: Foto de capa (upload), widget: image, required: false }
+      - name: imagem_upload
+        label: Foto de capa (upload)
+        widget: image
+        required: false
+        hint: "Tamanho recomendado: 1920 × 1080 px (horizontal, proporção 16:9). Use JPG ou WebP, de preferência até 2 MB."
       - name: galeria
         label: Galeria de fotos adicionais
         widget: list
         required: false
-        field: { name: imagem, label: Foto, widget: image }
+        field:
+          name: imagem
+          label: Foto adicional (upload)
+          widget: image
+          hint: "Tamanho recomendado: 1200 × 800 px (horizontal, proporção 3:2). Use JPG ou WebP."
 
   - name: materias
     label: Notícias e matérias
@@ -66,4 +74,8 @@ collections:
       - { name: resumo, label: Resumo, widget: text }
       - { name: conteudo, label: Texto da matéria (separe parágrafos com linhas vazias), widget: text }
       - { name: imagem_url, label: URL de imagem externa, required: false }
-      - { name: imagem_upload, label: Imagem de capa (upload), widget: image, required: false }
+      - name: imagem_upload
+        label: Imagem de capa (upload)
+        widget: image
+        required: false
+        hint: "Tamanho recomendado: 1600 × 900 px (horizontal, proporção 16:9). Use JPG ou WebP, de preferência até 2 MB."
